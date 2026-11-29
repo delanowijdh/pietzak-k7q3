@@ -569,7 +569,10 @@ const DB = (() => {
 })();
 
 const media = {}; // stap -> {blob, kind, url, confirmed, uploaded}
-function saveRec(i) { const m = media[i]; return DB.put('m' + i, { blob: m.blob, kind: m.kind, confirmed: !!m.confirmed, uploaded: !!m.uploaded }); }
+function saveRec(i) {
+  const m = media[i];
+  return DB.put('m' + i, { blob: m.blob, kind: m.kind, confirmed: !!m.confirmed, uploaded: !!m.uploaded, session: m.session || null, offset: m.offset || 0 });
+}
 async function loadMedia() {
   for (let i = 0; i < STEPS.length; i++) {
     if (!['photo', 'video'].includes(STEPS[i].type)) continue;
@@ -591,7 +594,7 @@ async function shrink(file) {
 async function saveMedia(i, file, kind) {
   const blob = kind === 'image' ? await shrink(file) : file;
   if (media[i] && media[i].url) URL.revokeObjectURL(media[i].url);
-  media[i] = { blob, kind, url: URL.createObjectURL(blob), confirmed: false, uploaded: false };
+  media[i] = { blob, kind, url: URL.createObjectURL(blob), confirmed: false, uploaded: false, session: null, offset: 0 };
   await saveRec(i);
 }
 function confirmMedia(i) {
@@ -610,20 +613,34 @@ function ext(type, kind) {
   return kind === 'video' ? '.mp4' : '.jpg';
 }
 const Upload = (() => {
-  let busy = false, retry = null, offline = false;
+  let busy = false, retry = null, offline = false, pct = null, lock = null;
   const CHUNK = 4 * 1024 * 1024; // veelvoud van 256 KB, eis van Google Drive
   const enabled = /^https:\/\//.test(UPLOAD_URL);
-  const todo = () => Object.keys(media).map(Number).filter(i => media[i].confirmed && !media[i].uploaded);
+  // Kleinste bestanden eerst: een groot filmpje mag nooit een foto ophouden.
+  const todo = () => Object.keys(media).map(Number)
+    .filter(i => media[i].confirmed && !media[i].uploaded)
+    .sort((a, b) => (media[a].blob.size || 0) - (media[b].blob.size || 0));
+  const pending = () => todo().length;
   function pill() {
     const el = $('#drive');
     if (!enabled) { el.hidden = true; return; }
-    const n = todo().length;
+    const n = pending();
     const done = Object.values(media).some(m => m.uploaded);
     el.className = 'drive' + (n ? ' busy' : done ? ' ok' : '');
     if (n && (offline || !navigator.onLine)) el.textContent = 'Drive: wacht op internet';
-    else if (n) el.textContent = 'Drive: opslaan (' + n + ')';
+    else if (n) el.textContent = 'Drive: opslaan' + (pct != null ? ' ' + pct + '%' : '') + (n > 1 ? ' (' + n + ')' : '');
     else if (done) el.textContent = 'Drive: opgeslagen';
     el.hidden = !n && !done;
+    document.querySelectorAll('.keep-open').forEach(x => { x.hidden = !n; });
+  }
+  // Scherm aan houden zolang er nog iets verstuurd wordt (anders pauzeert de telefoon de upload).
+  async function wake(on) {
+    try {
+      if (on && !lock && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+        lock = await navigator.wakeLock.request('screen');
+        lock.addEventListener('release', () => { lock = null; });
+      } else if (!on && lock) { await lock.release(); lock = null; }
+    } catch (e) { lock = null; }
   }
   function b64(blob) {
     return new Promise((res, rej) => {
@@ -644,13 +661,27 @@ const Upload = (() => {
     if (!blob || !blob.size) return;
     const type = blob.type || (m.kind === 'video' ? 'video/mp4' : 'image/jpeg');
     const name = String(i + 1).padStart(2, '0') + ' ' + STEPS[i].title + ext(type, m.kind);
-    const s = await post({ action: 'start', name, mimeType: type, size: blob.size });
     let off = 0;
+    // Onderbroken upload? Vraag Drive tot waar hij al gekomen is en ga daar verder.
+    if (m.session) {
+      try {
+        const st = await post({ action: 'status', session: m.session, size: blob.size });
+        if (st.done) return;
+        off = st.next || 0;
+      } catch (e) { m.session = null; }
+    }
+    if (!m.session) {
+      const s = await post({ action: 'start', name, mimeType: type, size: blob.size });
+      m.session = s.session; off = 0;
+    }
+    m.offset = off; await saveRec(i);
     while (off < blob.size) {
+      pct = Math.floor(off / blob.size * 100); pill();
       const part = blob.slice(off, off + CHUNK);
-      const r = await post({ action: 'chunk', session: s.session, offset: off, size: blob.size, mimeType: type, data: await b64(part) });
-      off += part.size;
+      const r = await post({ action: 'chunk', session: m.session, offset: off, size: blob.size, mimeType: type, data: await b64(part) });
       if (r.done) break;
+      off = r.next || (off + part.size);
+      m.offset = off; await saveRec(i);
     }
   }
   async function run() {
@@ -659,8 +690,9 @@ const Upload = (() => {
     try {
       for (;;) {
         const list = todo();
-        pill();
         if (!list.length) break;
+        await wake(true);
+        pct = null; pill();
         try {
           await one(list[0]);
           offline = false;
@@ -668,14 +700,22 @@ const Upload = (() => {
           await saveRec(list[0]);
         } catch (e) {
           offline = true;
-          retry = setTimeout(run, 20000);
+          retry = setTimeout(run, 15000);
           break;
         }
       }
-    } finally { busy = false; pill(); }
+    } finally {
+      busy = false; pct = null;
+      if (!pending()) wake(false);
+      pill();
+    }
   }
   addEventListener('online', () => { offline = false; run(); });
-  return { run, pill };
+  // Terug in de app (scherm weer aan, tabblad terug): meteen verder uploaden.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') { if (pending()) wake(true); run(); }
+  });
+  return { run, pill, pending };
 })();
 
 /* ---------- Stemmen ---------- */
@@ -868,14 +908,21 @@ function mediaAction(st, i) {
   const id = 'cam-' + i;
   const m = media[i];
   let lbl;
-  const input = h('input', { type: 'file', id, class: 'sr', accept: isVid ? 'video/*' : 'image/*', onchange: async e => {
+  const onPick = async e => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
     if (lbl) lbl.textContent = 'Even geduld...';
     await saveMedia(i, f, isVid ? 'video' : 'image');
     sayLine(pick(NICE));
     render();
-  } });
+  };
+  const accept = isVid ? 'video/*' : 'image/*';
+  // capture="user": opent direct de voorcamera (ze staan zelf in beeld). Wisselen kan in de camera-app.
+  const input = h('input', { type: 'file', id, class: 'sr', accept, capture: 'user', onchange: onPick });
+  // Reserve zonder capture: kiezen uit de galerij als de camera hapert.
+  const galleryId = 'gal-' + i;
+  const gallery = h('input', { type: 'file', id: galleryId, class: 'sr', accept, onchange: onPick });
+  const galleryLink = h('label', { class: 'link', for: galleryId, text: isVid ? 'of kies een filmpje uit de galerij' : 'of kies een foto uit de galerij' });
   const nodes = [head(stepLabel(i), st.title), h('p', { text: st.action.label })];
   if (st.action.list) nodes.push(h('ol', { class: 'steps' }, st.action.list.map(t => h('li', { text: t }))));
   if (m) {
@@ -885,10 +932,10 @@ function mediaAction(st, i) {
         h('button', { class: 'btn gold', type: 'button', onclick: () => { confirmMedia(i); go(i, 'outro'); }, text: 'Laat zien aan Sint' })));
   } else {
     lbl = h('span', { text: st.action.button });
-    nodes.push(h('label', { class: 'btn big', for: id }, camIcon(isVid), lbl));
+    nodes.push(h('label', { class: 'btn big', for: id }, camIcon(isVid), lbl), galleryLink);
     if (st.action.skip) nodes.push(h('button', { class: 'link', type: 'button', onclick: () => go(i, 'outro'), text: st.action.skip }));
   }
-  nodes.push(input, hintBtn(st.hint));
+  nodes.push(input, gallery, hintBtn(st.hint));
   setPanel(...nodes);
 }
 
@@ -988,6 +1035,8 @@ function renderOutro(st, i) {
     nodes.push(h('button', { class: 'link', type: 'button', onclick: () => say(who, o.say, o.id), text: 'Lees het nog eens voor' }));
   }
   if (media[i] && !o.final) nodes.push(polaroid(media[i], st.title), shareBlock(media[i], norm(st.title)));
+  nodes.push(h('p', { class: 'tip keep-open', hidden: !Upload.pending(),
+    text: 'Jullie foto’s en filmpjes worden opgeslagen. Houd de app open (scherm aan) tot rechtsboven “Drive: opgeslagen” staat.' }));
   if (o.final) {
     const keys = Object.keys(media).map(Number).sort((a, b) => a - b);
     if (keys.length) {

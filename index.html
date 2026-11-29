@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#121833">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>De Verloren Zak van Piet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: één smalle kolom als een poppenkast. Bovenin het nachtelijke dak met Sint en Piet, daaronder hun spraakwolkje en de opdrachtkaart. Bewust één look: Sinterklaasavond in het donker. */
+:root{
+  --nacht:#121833; --nacht-2:#1c2550; --nacht-3:#2b3772; --dak:#0a0f24;
+  --rand:#36437f;
+  --mantel:#c41f2e; --mantel-d:#86121d;
+  --goud:#eab54a; --goud-d:#a87a22; --goud-l:#f8dc92;
+  --perkament:#f7ecd2; --perkament-d:#dcc595; --inkt:#3b2615;
+  --sneeuw:#f3f2ff; --mist:#b4bbe0;
+  --wolk:#fbfaff; --wolk-inkt:#1b1f3a;
+  --foto:#fdfcf6;
+  --ok:#55c483; --nee:#ff7a80;
+  --f-display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Patrick Hand","Marker Felt","Comic Sans MS",cursive;
+  color-scheme:dark;
+}
+html,body{min-height:100%}
+body{
+  background:radial-gradient(120% 70% at 50% -10%, var(--nacht-3), var(--nacht) 60%) fixed, var(--nacht);
+  background-color:var(--nacht);
+  color:var(--sneeuw); font-family:var(--f-body); font-size:17px; line-height:1.5;
+  -webkit-tap-highlight-color:transparent;
+}
+#snow,#confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none}
+#snow{z-index:0} #confetti{z-index:50}
+
+.app{
+  position:relative; z-index:1; max-width:520px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:12px 48px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.top{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{
+  font-family:var(--f-display); font-size:21px; color:var(--goud); letter-spacing:.4px;
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:default;
+  background:none; border:0; padding:4px 0; text-align:left;
+}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; flex:none;
+  display:grid; place-items:center; background:var(--nacht-2); color:var(--goud-l);
+  border:2px solid var(--rand); cursor:pointer;
+}
+.icon-btn svg{width:22px; height:22px}
+.progress{display:flex; gap:6px; align-items:center}
+.progress .dot{width:14px; height:14px; border-radius:50%; background:var(--nacht-3); border:2px solid var(--nacht-3); transition:all .3s}
+.progress .dot.done{background:var(--goud); border-color:var(--goud)}
+.progress .dot.now{background:transparent; border-color:var(--goud); box-shadow:0 0 0 4px rgba(234,181,74,.22)}
+.progress .label{margin-left:auto; font-size:13px; color:var(--mist); font-weight:700; letter-spacing:.6px; text-transform:uppercase; font-variant-numeric:tabular-nums}
+
+/* Toneel */
+.stage{
+  position:relative; height:236px; border-radius:22px; overflow:hidden;
+  background:linear-gradient(180deg, var(--nacht-2) 0%, var(--nacht) 100%);
+  border:2px solid var(--rand);
+}
+.stage::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, var(--sneeuw), transparent 60%),
+    radial-gradient(1.5px 1.5px at 28% 40%, var(--sneeuw), transparent 60%),
+    radial-gradient(2px 2px at 44% 12%, var(--goud-l), transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 30%, var(--sneeuw), transparent 60%),
+    radial-gradient(1.5px 1.5px at 80% 14%, var(--sneeuw), transparent 60%),
+    radial-gradient(2px 2px at 92% 42%, var(--goud-l), transparent 60%),
+    radial-gradient(1.5px 1.5px at 6% 48%, var(--sneeuw), transparent 60%);
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
+.moon{position:absolute; top:16px; left:50%; width:38px; height:38px; margin-left:-19px; border-radius:50%;
+  background:var(--goud-l); box-shadow:0 0 30px 6px rgba(248,220,146,.35)}
+.moon::after{content:""; position:absolute; top:-4px; left:10px; width:38px; height:38px; border-radius:50%; background:var(--nacht-2)}
+.roofs{position:absolute; left:0; right:0; bottom:0; width:100%; height:70px}
+.roofs path{fill:var(--dak)}
+.roofs .win{fill:var(--goud); opacity:.8}
+.char{position:absolute; bottom:4px; width:44%; height:208px; transition:transform .35s ease, opacity .35s ease, filter .35s ease; transform-origin:50% 100%}
+.char svg{width:100%; height:100%; display:block; animation:bob 3.2s ease-in-out infinite; transform-origin:50% 100%}
+.char.sint{left:3%}
+.char.piet{right:3%}
+.char.piet svg{animation-duration:2.4s}
+.char.active{transform:scale(1.06)}
+.char:not(.active){opacity:.6; filter:saturate(.55) brightness(.85); transform:scale(.94)}
+.char.enter svg{animation:jumpin .9s cubic-bezier(.3,1.5,.5,1) both, bob 2.4s ease-in-out .9s infinite}
+.mouth{transform-box:fill-box; transform-origin:center}
+.talking .mouth{animation:talk .2s ease-in-out infinite alternate}
+.eyes{transform-box:fill-box; transform-origin:center; animation:blink 4.6s infinite}
+.piet .eyes{animation-delay:1.3s}
+.arm-wave{transform-box:view-box; transform-origin:128px 160px}
+.char.piet.active .arm-wave{animation:wave .7s ease-in-out infinite alternate}
+
+/* Spraakwolk */
+.bubble{
+  position:relative; background:var(--wolk); color:var(--wolk-inkt);
+  border-radius:20px; padding:12px 16px 14px; min-height:84px;
+  font-weight:700; font-size:18px; line-height:1.45; cursor:pointer;
+  box-shadow:0 6px 0 rgba(0,0,0,.25);
+}
+.bubble::before{
+  content:""; position:absolute; top:-13px; left:20%; width:26px; height:26px;
+  background:var(--wolk); transform:rotate(45deg); border-radius:4px;
+}
+.bubble.from-piet::before{left:auto; right:20%}
+.bubble .who{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px; position:relative}
+.bubble .name{font-family:var(--f-display); font-weight:400; font-size:15px; letter-spacing:1.2px; text-transform:uppercase; color:var(--mantel)}
+.bubble.from-piet .name{color:#2c7f6c}
+.bubble .replay{background:none; border:0; color:var(--wolk-inkt); opacity:.55; cursor:pointer; padding:2px; display:grid; place-items:center}
+.bubble .replay svg{width:20px; height:20px}
+.bubble .text{position:relative; min-height:1.45em}
+
+/* Kaart */
+.card{
+  background:var(--nacht-2); border:2px solid var(--rand); border-radius:22px;
+  padding:18px; display:flex; flex-direction:column; gap:14px;
+}
+.card.pop{animation:pop .45s cubic-bezier(.3,1.4,.5,1) both}
+.eyebrow{font-size:13px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--goud)}
+h1,h2{font-family:var(--f-display); font-weight:400; text-wrap:balance; margin:0; line-height:1.1}
+h1{font-size:42px; color:var(--goud-l); text-shadow:0 3px 0 var(--mantel-d)}
+h2{font-size:27px; color:var(--sneeuw)}
+.card p{margin:0}
+.muted{color:var(--mist); font-size:15px}
+.head{display:flex; flex-direction:column; gap:4px}
+
+.btn{
+  appearance:none; border:0; cursor:pointer; width:100%;
+  font-family:var(--f-display); font-size:21px; letter-spacing:.3px;
+  padding:15px 18px; border-radius:16px;
+  background:var(--mantel); color:var(--sneeuw); box-shadow:0 5px 0 var(--mantel-d);
+  display:flex; align-items:center; justify-content:center; gap:10px; text-align:center;
+  transition:transform .08s, box-shadow .08s;
+}
+.btn:active{transform:translateY(4px); box-shadow:0 1px 0 var(--mantel-d)}
+.btn.gold{background:var(--goud); color:var(--inkt); box-shadow:0 5px 0 var(--goud-d)}
+.btn.gold:active{box-shadow:0 1px 0 var(--goud-d)}
+.btn.ghost{background:transparent; color:var(--goud-l); border:2px solid var(--rand); box-shadow:none; font-family:var(--f-body); font-weight:800; font-size:17px; padding:12px 16px}
+.btn.big{padding:22px 18px; font-size:23px}
+.btn svg{width:28px; height:28px; flex:none}
+.btn[disabled]{opacity:.6; cursor:wait}
+.row{display:flex; gap:10px; flex-wrap:wrap}
+.row > *{flex:1 1 140px; min-width:0}
+.link{background:none; border:0; color:var(--mist); font:inherit; font-size:15px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px; align-self:center}
+.help{align-self:center; background:var(--nacht); color:var(--goud-l); border:2px dashed var(--rand); border-radius:999px; padding:8px 16px; font:inherit; font-weight:800; font-size:15px; cursor:pointer}
+:focus-visible{outline:3px solid var(--goud); outline-offset:3px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; padding:0; margin:-1px}
+
+/* Perkament */
+.scroll{
+  background:var(--perkament); color:var(--inkt);
+  font-family:var(--f-hand); font-size:22px; line-height:1.42;
+  padding:20px 22px 16px; border-radius:6px;
+  box-shadow:inset 0 0 36px rgba(150,105,40,.28), 0 8px 20px rgba(0,0,0,.35);
+  border-top:6px solid var(--perkament-d); border-bottom:6px solid var(--perkament-d);
+}
+.scroll .lines p{margin:0}
+.scroll .lines p.gap{height:.7em}
+.scroll .from{font-family:var(--f-body); font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--mantel-d); margin-bottom:8px}
+.scroll .sig{text-align:right; margin-top:10px; font-size:20px}
+.scroll.riddle{transform:rotate(-1deg)}
+
+.field{
+  width:100%; font:inherit; font-size:20px; font-weight:700; letter-spacing:.5px;
+  padding:14px 16px; border-radius:14px; border:2px solid var(--rand);
+  background:var(--nacht); color:var(--sneeuw);
+}
+.field::placeholder{color:var(--mist); opacity:.7; font-weight:500}
+form{display:flex; flex-direction:column; gap:10px; margin:0}
+.shake{animation:shake .45s}
+
+.polaroid{
+  margin:0 auto; background:var(--foto); padding:10px 10px 12px; border-radius:4px;
+  box-shadow:0 10px 24px rgba(0,0,0,.45); transform:rotate(-2deg); max-width:100%; width:100%;
+}
+.polaroid img,.polaroid video{display:block; width:100%; max-height:380px; object-fit:cover; background:#000; border-radius:2px}
+.polaroid figcaption{font-family:var(--f-hand); color:var(--inkt); font-size:20px; text-align:center; padding-top:8px}
+.tip{font-size:14px; color:var(--mist); text-align:center}
+
+.opts{display:flex; flex-direction:column; gap:10px}
+.opt{
+  appearance:none; text-align:left; font:inherit; font-weight:800; font-size:18px;
+  padding:13px 16px; border-radius:14px; cursor:pointer;
+  background:var(--nacht); color:var(--sneeuw); border:2px solid var(--rand);
+}
+.opt.ok{border-color:var(--ok); background:rgba(85,196,131,.14)}
+.opt.no{border-color:var(--nee); background:rgba(255,122,128,.12)}
+.opt[disabled]{cursor:default}
+.qcount{font-size:13px; font-weight:800; letter-spacing:1px; color:var(--mist); text-transform:uppercase}
+
+.collage{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.collage .polaroid{padding:6px 6px 8px}
+.collage .polaroid:nth-child(odd){transform:rotate(-3deg)}
+.collage .polaroid:nth-child(even){transform:rotate(2.5deg)}
+.collage .polaroid img,.collage .polaroid video{max-height:180px; aspect-ratio:1/1}
+.collage .polaroid figcaption{font-size:15px; padding-top:4px}
+.end{font-family:var(--f-display); font-size:32px; color:var(--goud-l); text-align:center; text-shadow:0 3px 0 var(--mantel-d); text-wrap:balance}
+
+/* Spelleider */
+.sheet{position:fixed; inset:0; z-index:60; background:rgba(5,8,20,.7); display:flex; align-items:flex-end; justify-content:center}
+.sheet-inner{
+  width:100%; max-width:520px; max-height:85vh; overflow:auto;
+  background:var(--nacht-2); border:2px solid var(--rand); border-bottom:0; border-radius:22px 22px 0 0;
+  padding:18px max(16px, env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));
+  display:flex; flex-direction:column; gap:10px;
+}
+.jump{display:flex; gap:10px; align-items:center; text-align:left; font:inherit; font-weight:700; padding:10px 12px; border-radius:12px; background:var(--nacht); color:var(--sneeuw); border:2px solid var(--rand); cursor:pointer}
+.jump b{font-family:var(--f-display); font-weight:400; color:var(--goud); width:1.6em; font-variant-numeric:tabular-nums}
+.confirm{border:2px solid var(--nee); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:10px}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes talk{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
+@keyframes jumpin{0%{transform:translate(120%,30%) rotate(20deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes pop{from{transform:translateY(10px) scale(.97); opacity:.4}to{transform:none; opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+@media (max-width:380px){ h1{font-size:36px} .stage{height:214px} .char{height:188px} }
+
+/* Toevoegingen voor de losse website */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img,video{max-width:100%}
+[hidden]{display:none!important}
+.top-right{display:flex; align-items:center; gap:8px}
+.drive{font-size:12px; font-weight:800; letter-spacing:.4px; padding:5px 10px; border-radius:999px; background:var(--nacht-2); border:2px solid var(--rand); color:var(--mist); white-space:nowrap}
+.drive.ok{color:var(--ok); border-color:rgba(85,196,131,.5)}
+.drive.busy{color:var(--goud-l)}
+.steps{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:6px; font-weight:700}
+.steps li::marker{color:var(--goud); font-family:var(--f-display)}
+
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="app">
+  <div class="top">
+    <button class="brand" id="brand" type="button" aria-label="De Verloren Zak van Piet (lang indrukken voor spelleider)">De Verloren Zak</button>
+    <div class="top-right">
+      <span class="drive" id="drive" role="status" hidden></span>
+      <button class="icon-btn" id="mute" type="button" aria-label="Geluid uit"></button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-label="Voortgang"></div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="moon"></div>
+    <svg class="roofs" viewBox="0 0 400 70" preserveAspectRatio="none">
+      <path d="M0 70 L0 38 L40 14 L80 38 L80 26 L92 26 L92 44 L120 30 L160 46 L160 70 Z"/>
+      <path d="M150 70 L150 44 L200 22 L250 44 L250 70 Z"/>
+      <path d="M240 70 L240 36 L280 16 L296 26 L296 14 L310 14 L310 34 L330 44 L360 28 L400 44 L400 70 Z"/>
+      <rect class="win" x="190" y="46" width="9" height="11" rx="1"/>
+      <rect class="win" x="34" y="44" width="8" height="10" rx="1"/>
+      <rect class="win" x="350" y="48" width="8" height="10" rx="1"/>
+    </svg>
+
+    <div class="char sint" id="sint">
+      <svg viewBox="0 0 180 240" role="img" aria-label="Sinterklaas">
+        <path d="M152 236 L152 64" stroke="#e7b347" stroke-width="7" stroke-linecap="round"/>
+        <path d="M152 66 C152 30 118 26 120 52 C122 68 142 66 140 52" fill="none" stroke="#e7b347" stroke-width="7" stroke-linecap="round"/>
+        <path d="M30 240 C30 178 50 138 90 130 C130 138 150 178 150 240 Z" fill="#c41f2e"/>
+        <path d="M76 240 L82 146 L98 146 L104 240 Z" fill="#f6f4ff"/>
+        <path d="M84 150 L80 240 M96 150 L100 240" stroke="#e7b347" stroke-width="5"/>
+        <path d="M30 240 C30 178 50 138 90 130 C130 138 150 178 150 240" fill="none" stroke="#e7b347" stroke-width="4"/>
+        <path d="M122 146 C136 150 146 152 150 154" stroke="#c41f2e" stroke-width="18" stroke-linecap="round" fill="none"/>
+        <circle cx="151" cy="154" r="9" fill="#f2c6a3"/>
+        <circle cx="62" cy="92" r="9" fill="#f6f4ff"/><circle cx="118" cy="92" r="9" fill="#f6f4ff"/>
+        <circle cx="90" cy="94" r="28" fill="#f2c6a3"/>
+        <path d="M60 96 C58 134 70 166 90 174 C110 166 122 134 120 96 C112 112 101 116 90 116 C79 116 68 112 60 96 Z" fill="#fbfbff"/>
+        <path d="M66 120 C70 140 78 152 90 156 C102 152 110 140 114 120" fill="none" stroke="#e3e3f0" stroke-width="2"/>
+        <circle cx="73" cy="102" r="6" fill="#f08a8a" opacity=".45"/><circle cx="107" cy="102" r="6" fill="#f08a8a" opacity=".45"/>
+        <g class="eyes"><ellipse cx="81" cy="90" rx="3.2" ry="3.8" fill="#2a1a12"/><ellipse cx="99" cy="90" rx="3.2" ry="3.8" fill="#2a1a12"/></g>
+        <path d="M75 82 Q81 78 87 82 M93 82 Q99 78 105 82" stroke="#fbfbff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse class="mouth" cx="90" cy="115" rx="5.5" ry="3.6" fill="#7a2a2a"/>
+        <path d="M74 108 C80 101 88 103 90 107 C92 103 100 101 106 108 C100 113 93 111 90 109 C87 111 80 113 74 108 Z" fill="#ebebf6"/>
+        <path d="M62 74 L62 44 C62 24 80 8 90 2 C100 8 118 24 118 44 L118 74 Z" fill="#c41f2e" stroke="#e7b347" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="60" y="64" width="60" height="11" rx="2" fill="#e7b347"/>
+        <path d="M90 22 V54 M79 35 H101" stroke="#e7b347" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="char piet" id="piet">
+      <svg viewBox="0 0 180 240" role="img" aria-label="Piet">
+        <path d="M44 240 C44 188 58 154 90 148 L90 240 Z" fill="#2c8a74"/>
+        <path d="M136 240 C136 188 122 154 90 148 L90 240 Z" fill="#f0a23a"/>
+        <path d="M46 172 C30 182 30 206 40 214" stroke="#2c8a74" stroke-width="20" stroke-linecap="round" fill="none"/>
+        <circle cx="41" cy="216" r="9" fill="#e7b08a"/>
+        <g class="arm-wave">
+          <path d="M128 162 C146 150 156 132 158 116" stroke="#f0a23a" stroke-width="20" stroke-linecap="round" fill="none"/>
+          <circle cx="158" cy="110" r="10" fill="#e7b08a"/>
+          <ellipse cx="160" cy="108" rx="5" ry="3" fill="#2b2b33" opacity=".3"/>
+        </g>
+        <ellipse cx="90" cy="148" rx="38" ry="12" fill="#ffffff" stroke="#d6d9ea" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <circle cx="62" cy="104" r="7" fill="#3a2418"/><circle cx="118" cy="104" r="7" fill="#3a2418"/>
+        <circle cx="90" cy="110" r="30" fill="#e7b08a"/>
+        <ellipse cx="72" cy="122" rx="9" ry="5.5" fill="#2b2b33" opacity=".35"/>
+        <ellipse cx="111" cy="98" rx="6" ry="3.5" fill="#2b2b33" opacity=".3" transform="rotate(-20 111 98)"/>
+        <circle cx="90" cy="114" r="4.5" fill="#2b2b33" opacity=".28"/>
+        <circle cx="106" cy="122" r="6" fill="#f08a8a" opacity=".4"/>
+        <g class="eyes">
+          <ellipse cx="79" cy="105" rx="5" ry="6" fill="#fff"/><ellipse cx="101" cy="105" rx="5" ry="6" fill="#fff"/>
+          <circle cx="80" cy="106" r="3.2" fill="#2a1a12"/><circle cx="102" cy="106" r="3.2" fill="#2a1a12"/>
+          <circle cx="81" cy="104.5" r="1.1" fill="#fff"/><circle cx="103" cy="104.5" r="1.1" fill="#fff"/>
+        </g>
+        <path class="mouth" d="M77 124 Q90 140 103 124 Q90 131 77 124 Z" fill="#7a2a2a"/>
+        <path d="M50 92 C52 64 122 58 130 84 C112 90 72 94 50 92 Z" fill="#6b3fa0"/>
+        <ellipse cx="90" cy="90" rx="44" ry="10" fill="#5a3389" transform="rotate(-6 90 90)"/>
+        <path d="M118 76 C138 52 158 46 168 34 C160 58 142 74 122 84 Z" fill="#e23b4a"/>
+        <path d="M122 80 C140 64 154 52 166 38" stroke="#b02533" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="bubble from-piet" id="bubble" role="status" aria-live="polite">
+    <div class="who"><span class="name" id="bname">Piet</span>
+      <button class="replay" id="replay" type="button" aria-label="Nog eens voorlezen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      </button>
+    </div>
+    <div class="text" id="btext"></div>
+  </div>
+
+  <main id="panel"></main>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-inner" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="head"><span class="eyebrow">Alleen voor de spelleider</span><h2 id="sheet-title">Spring naar opdracht</h2></div>
+    <div id="jumps" class="opts"></div>
+    <div id="resetbox"></div>
+    <button class="btn ghost" id="sheet-close" type="button">Sluiten</button>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   De Verloren Zak van Piet
+   Gesproken zinnen (LINES) komen uit teksten.py; build.py vult ze in.
+   ================================================================ */
+const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbxYIN7BAQ24MaRsOxBQIV5jR7dfJV4b4eZ9l9W5lZ7Iae5AGquqMHZ0vIveFh33yroIUQ/exec';
+const UPLOAD_TOKEN = '5KbV90Dvg_2qWa3Qz3IgqBON';
+const LINES = {"s1-01": {"who": "piet", "text": "Psst. Jac? Lianne? O, gelukkig, jullie zijn thuis. Ik heb een probleem. Een groot probleem. De zak met cadeautjes is weg. Hij stond net nog bij de schoorsteen. Ik draaide me om, en weg was hij."}, "s1-02": {"who": "sint", "text": "Rustig maar, Piet. Ik weet wel wie ons kan helpen. Jac en Lianne. Die stoppen al jaren cadeautjes in schoenen, dus die weten precies hoe het werkt."}, "s1-03": {"who": "sint", "text": "Jac, Lianne, vanavond draaien we het om. Willen jullie mijn hulppieten zijn?"}, "s1-04": {"who": "piet", "text": "Dan moet ik jullie wel eerst inschrijven. Maak samen een selfie. Met je beste hulppietengezicht graag."}, "s1-h": {"who": "piet", "text": "Arm uitstrekken, allebei in beeld. En lachen, hè."}, "s1-o": {"who": "sint", "text": "Zo. Die gaat in mijn grote boek. Luister maar. Al jaren speelden jullie hier stiekem voor Sint, met pepernoten en pakjes voor ieder kind. Maar vanavond draai ik de rollen eens om: nu zijn jullie de zoekenden. Vraag niet waarom. Welkom, hulppieten, jullie staan in mijn boek. En nu aan de slag, want de zak is nog zoek."}, "s2-01": {"who": "piet", "text": "Ik heb overal gezocht. Maar ik denk dat ik onderweg een briefje heb laten vallen. Ergens hier in huis. Ik weet alleen nog een raadseltje."}, "s2-r": {"who": "piet", "text": "Luister goed. Ik heb heel veel treden en ik sta altijd stil, toch breng ik je naar boven, als je dat wil. Je loopt over mij heen, elke avond naar bed. Daar heeft Piet zijn briefje per ongeluk neergezet."}, "s2-h": {"who": "piet", "text": "Je loopt er elke avond overheen, op weg naar bed."}, "s2-o": {"who": "piet", "text": "De trap! Natuurlijk. Daar ben ik vanmiddag met de zak op en neer gerend. Toen moet het briefje eruit gevallen zijn. Snel, ga kijken. Er staat een geheim woord op."}, "s3-01": {"who": "piet", "text": "Hebben jullie het? Wat staat erop? Typ het maar in."}, "s3-h": {"who": "piet", "text": "Kijk op elke tree. Het briefje is rood."}, "s3-o": {"who": "piet", "text": "Mijter! Dat is hem. Ik heb er een rijmpje voor gemaakt. Op de trap, tussen de treden, lag het daar, het briefje van Piet. Zo, dat is alvast klaar. Mijter stond erop, net als de hoed van de Sint. Wie zoekt, die vindt. Dat weet ieder kind."}, "s4-01": {"who": "piet", "text": "Hoor je dat? Daar buiten hinnikt iemand. Dat is Ozosnel. Hij heeft honger, en een paard met honger zoekt niet mee. Pak een wortel uit de koelkast in de bijkeuken en leg hem buiten bij de voordeur. Maak daarna een foto, met jullie erbij."}, "s4-02": {"who": "sint", "text": "Doe wel even een jas aan. Ik wil geen verkouden hulppieten."}, "s4-h": {"who": "piet", "text": "Kijk in de koelkast in de bijkeuken. En geen wortel? Een appel vindt hij ook lekker."}, "s4-o": {"who": "sint", "text": "Kijk eens hoe blij hij is. Ozosnel smikkelt de wortel tevreden, maar hij snuift ook nog iets. Daar is vast een reden. Hij heeft iets geroken, zegt hij, heel zacht: de geur van de zak. Die is dichterbij dan je dacht."}, "s5-01": {"who": "piet", "text": "Voor we verder gaan, wil ik wel even weten of jullie echte hulppieten zijn. Drie vragen. Ik schrijf alles op."}, "s5-q1": {"who": "piet", "text": "Eerste vraag. Hoe heet het paard van Sinterklaas?"}, "s5-q1-goed": {"who": "piet", "text": "Goed zo. Ozosnel."}, "s5-q1-amerigo": {"who": "piet", "text": "Bijna. Amerigo was zijn oude paard. Nu is het Ozosnel."}, "s5-q1-fout": {"who": "piet", "text": "Haha, nee. Hij heet Ozosnel."}, "s5-q2": {"who": "piet", "text": "Tweede vraag. Wie van jullie snoept stiekem de meeste pepernoten?"}, "s5-q2-jac": {"who": "piet", "text": "Jac dus. Ik schrijf het op."}, "s5-q2-lianne": {"who": "piet", "text": "Lianne dus. Ik schrijf het op."}, "s5-q2-allebei": {"who": "piet", "text": "Allebei. Dat had ik al gedacht."}, "s5-q2-niks": {"who": "piet", "text": "Slim. Een echte hulppiet zegt niks."}, "s5-q3": {"who": "piet", "text": "Laatste vraag. Waar komt Sinterklaas vandaan?"}, "s5-q3-spanje": {"who": "piet", "text": "Precies. Uit Spanje, met de stoomboot."}, "s5-q3-turkije": {"who": "piet", "text": "Ook goed. Vroeger woonde hij in Turkije. Nu komt hij uit Spanje."}, "s5-q3-lapland": {"who": "piet", "text": "Nee joh, dat is die andere meneer met een baard."}, "s5-q3-denhaag": {"who": "piet", "text": "Nee, daar woont de koning. Sint komt uit Spanje."}, "s5-h": {"who": "piet", "text": "Weet je het niet? Gewoon gokken. Ik ben vanavond in een goede bui."}, "s5-o": {"who": "piet", "text": "Geslaagd. Allebei. Hier is mijn rijmpje. Drie vragen gesteld en jullie zijn erdoor, echte hulppieten, dat wist ik eigenlijk al hiervoor. Wie het meeste snoept, dat houd ik voor mij. Nou ja, Sint leest wel mee. Maar dat hoort erbij."}, "s6-01": {"who": "sint", "text": "Weet je wat alle Pieten elke avond doen, voor het slapengaan? De Pietendans. En vanavond doen jullie mee."}, "s6-02": {"who": "piet", "text": "Het is heel makkelijk. Handen op je hoofd, dat is je mijter, en wiebel heen en weer. Dan strooi je pepernoten, naar links en naar rechts. Dan draai je samen een rondje, arm in arm. En je eindigt met een zwaai naar Sint. Neurie er maar een liedje bij. Camera aan!"}, "s6-h": {"who": "piet", "text": "Vergeten? Het staat op het scherm. En lukt het niet, dan gewoon wiebelen. Dat telt ook."}, "s6-o": {"who": "sint", "text": "Prachtig. Zo sierlijk heb ik het nog nooit gezien. Wat een dans, wat een zwier, ik keek ernaar met plezier, zo mooi doen ze het in Spanje niet, dat kan alleen hier. Nu de beentjes los zijn, nu kan het wel: jas aan, sjaal om, en dan naar buiten, snel."}, "s7-01": {"who": "sint", "text": "Piet, weet jij nog waar we vanmiddag allemaal geweest zijn?"}, "s7-02": {"who": "piet", "text": "Eh. Op het dak. In de keuken. En bij Wim en Lisette. Daar heb ik gezongen, en toen had ik de zak nog. Denk ik."}, "s7-03": {"who": "sint", "text": "Weet je wat jou altijd helpt met onthouden? Zingen. Jac, Lianne, lopen jullie even naar Wim en Lisette? Zing daar samen een Sinterklaasliedje voor ze, en film het. Misschien weet Piet het daarna weer."}, "s7-04": {"who": "piet", "text": "Jas aan, telefoon mee. En zing hard, anders horen ze jullie niet door de deur."}, "s7-h": {"who": "piet", "text": "Tekst kwijt? Zie ginds komt de stoomboot kent iedereen. En Wim en Lisette mogen meezingen."}, "s7-o": {"who": "sint", "text": "Wat een concert. Dat hoorde ik helemaal tot hier. Bij Wim en Lisette zongen jullie voor de deur, dat bracht in de hele straat meteen wat kleur. En Piet, die luisterde en kreeg een idee. Loop maar naar huis, hij wacht daar op jullie twee."}, "s8-01": {"who": "piet", "text": "Zijn jullie terug? Mooi. Ik weet weer waar de zak is. Maar ik zeg het niet zomaar, dat is veel te makkelijk."}, "s8-02": {"who": "sint", "text": "Piet. Zeg het nou gewoon."}, "s8-03": {"who": "piet", "text": "Nee hoor, Sint. Eerst een raadsel."}, "s8-r": {"who": "piet", "text": "Luister goed. Hier poets je je tanden en was je je haar, de spiegel beslaat en de handdoek ligt klaar. Ik nam er vanmiddag een lekker warm bad, en toen vergat ik iets. Raad eens wat."}, "s8-h": {"who": "piet", "text": "Daar ga je naartoe als je vies bent."}, "s8-o": {"who": "piet", "text": "De badkamer! Ik was zo vies van al dat roet, dat ik even in bad ben gegaan. En toen heb ik de zak daar laten staan. Snel, ga kijken."}, "s9-01": {"who": "sint", "text": "Piet. Je hebt in bad gezeten? Met de zak met cadeaus ernaast?"}, "s9-02": {"who": "piet", "text": "Ik was zo vies, Sint. Kijk in het bad, achter het gordijn, overal."}, "s9-h": {"who": "piet", "text": "Kijk ook achter de deur. En onder de handdoeken."}, "s9-o": {"who": "sint", "text": "Daar is hij. Dan heb ik nog één gedicht voor jullie. Lieve Jac en Lianne, wat hebben jullie gezocht, van de trap tot de badkamer, overal waar het mocht. Jullie zongen bij Wim en Lisette, Ozosnel kreeg zijn eten, en wie het meeste snoept, dat zal Piet niet vergeten. Al die jaren speelden jullie hier zelf voor Sint, met een schoen bij de kachel voor ieder kind. Daarom draaiden jullie kinderen het om, voor één keer: wie altijd geeft, die krijgt nu ook eens wat weer. Dus maak die zak maar open, hij zit tot de rand toe vol, met liefde van jullie kinderen, en een flinke dosis lol. Een fijne pakjesavond, van mij en van Piet. En die zak? Die vergeet hij volgend jaar niet."}, "x-fout1": {"who": "piet", "text": "Nee, dat is hem niet. Nog een keer."}, "x-fout2": {"who": "piet", "text": "Hmm. Nee. Probeer het nog eens."}, "x-fout3": {"who": "piet", "text": "Sint schudt zijn hoofd. Nog een poging."}, "x-foto1": {"who": "piet", "text": "O, die is mooi. Laat maar aan Sint zien."}, "x-foto2": {"who": "piet", "text": "Haha, goed gelukt. Sint, kom eens kijken."}};
+
+const STEPS = [
+  {
+    title: 'Hulppieten-selfie', type: 'photo',
+    intro: ['s1-01', 's1-02', 's1-03', 's1-04'],
+    action: { label: 'Maak samen een selfie, met je beste hulppietengezicht.', button: 'Maak de selfie' },
+    hint: 's1-h',
+    outro: { id: 's1-o', say: 'Zo. Die gaat in mijn grote boek. Luister maar.', poem: [
+      'Al jaren speelden jullie hier stiekem voor Sint,',
+      'met pepernoten en pakjes voor ieder kind.',
+      'Maar vanavond draai ik de rollen eens om:',
+      'nu zijn jullie de zoekenden. Vraag niet waarom.',
+      'Welkom, hulppieten, jullie staan in mijn boek.',
+      'En nu aan de slag, want de zak is nog zoek.'
+    ] }
+  },
+  {
+    title: 'Raadsel in huis', type: 'riddle',
+    intro: ['s2-01'],
+    action: { read: 's2-r', answers: ['trap', 'trappen', 'trede', 'treden'], riddle: [
+      'Ik heb heel veel treden en ik sta altijd stil,',
+      'toch breng ik je naar boven, als je dat wil.',
+      'Je loopt over mij heen, elke avond naar bed.',
+      'Daar heeft Piet zijn briefje per ongeluk neergezet.'
+    ] },
+    hint: 's2-h',
+    outro: { id: 's2-o', next: 'We hebben het briefje' }
+  },
+  {
+    title: 'Het geheime woord', type: 'code',
+    intro: ['s3-01'],
+    action: { prompt: 'Het geheime woord', answers: ['mijter'] },
+    hint: 's3-h',
+    outro: { id: 's3-o', say: 'Mijter! Dat is hem. Ik heb er een rijmpje voor gemaakt.', poem: [
+      'Op de trap, tussen de treden, lag het daar,',
+      'het briefje van Piet. Zo, dat is alvast klaar.',
+      'Mijter stond erop, net als de hoed van de Sint.',
+      'Wie zoekt, die vindt. Dat weet ieder kind.'
+    ] }
+  },
+  {
+    title: 'Wortel voor Ozosnel', type: 'photo',
+    intro: ['s4-01', 's4-02'],
+    action: { label: 'Leg de wortel buiten bij de voordeur en maak een foto, met jullie erbij.', button: 'Maak de foto' },
+    hint: 's4-h',
+    outro: { id: 's4-o', say: 'Kijk eens hoe blij hij is.', poem: [
+      'Ozosnel smikkelt de wortel tevreden,',
+      'maar hij snuift ook nog iets. Daar is vast een reden.',
+      'Hij heeft iets geroken, zegt hij, heel zacht:',
+      'de geur van de zak. Die is dichterbij dan je dacht.'
+    ] }
+  },
+  {
+    title: 'Hulppieten-quiz', type: 'quiz',
+    intro: ['s5-01'],
+    action: { questions: [
+      { q: 's5-q1', options: [
+        ['Amerigo', 's5-q1-amerigo', false], ['Ozosnel', 's5-q1-goed', true],
+        ['Henk', 's5-q1-fout', false], ['Pepernoot', 's5-q1-fout', false]
+      ] },
+      { q: 's5-q2', options: [
+        ['Jac', 's5-q2-jac', null], ['Lianne', 's5-q2-lianne', null],
+        ['Allebei evenveel', 's5-q2-allebei', null], ['Daar zeggen wij niks over', 's5-q2-niks', null]
+      ] },
+      { q: 's5-q3', options: [
+        ['Spanje', 's5-q3-spanje', true], ['Turkije', 's5-q3-turkije', true],
+        ['Lapland', 's5-q3-lapland', false], ['Den Haag', 's5-q3-denhaag', false]
+      ] }
+    ] },
+    hint: 's5-h',
+    outro: { id: 's5-o', say: 'Geslaagd. Allebei. Hier is mijn rijmpje.', poem: [
+      'Drie vragen gesteld en jullie zijn erdoor,',
+      'echte hulppieten, dat wist ik eigenlijk al hiervoor.',
+      'Wie het meeste snoept, dat houd ik voor mij.',
+      'Nou ja, Sint leest wel mee. Maar dat hoort erbij.'
+    ] }
+  },
+  {
+    title: 'De Pietendans', type: 'video',
+    intro: ['s6-01', 's6-02'],
+    action: { label: 'Doe samen de Pietendans en film het:', list: [
+      'Handen op je hoofd als een mijter, en wiebel heen en weer',
+      'Strooi pepernoten naar links en naar rechts',
+      'Draai samen een rondje, arm in arm',
+      'Zwaai naar Sint'
+    ], button: 'Start het filmpje' },
+    hint: 's6-h',
+    outro: { id: 's6-o', say: 'Prachtig. Zo sierlijk heb ik het nog nooit gezien.', poem: [
+      'Wat een dans, wat een zwier, ik keek ernaar met plezier,',
+      'zo mooi doen ze het in Spanje niet, dat kan alleen hier.',
+      'Nu de beentjes los zijn, nu kan het wel:',
+      'jas aan, sjaal om, en dan naar buiten, snel.'
+    ] }
+  },
+  {
+    title: 'Zingen bij Wim en Lisette', type: 'video',
+    intro: ['s7-01', 's7-02', 's7-03', 's7-04'],
+    action: { label: 'Loop naar Wim en Lisette en zing daar samen een Sinterklaasliedje. Film het.', button: 'Start het filmpje' },
+    hint: 's7-h',
+    outro: { id: 's7-o', say: 'Wat een concert. Dat hoorde ik helemaal tot hier.', next: 'We zijn weer thuis', poem: [
+      'Bij Wim en Lisette zongen jullie voor de deur,',
+      'dat bracht in de hele straat meteen wat kleur.',
+      'En Piet, die luisterde en kreeg een idee.',
+      'Loop maar naar huis, hij wacht daar op jullie twee.'
+    ] }
+  },
+  {
+    title: 'Waar ligt de zak?', type: 'riddle',
+    intro: ['s8-01', 's8-02', 's8-03'],
+    action: { read: 's8-r', answers: ['badkamer', 'bad', 'douche', 'badkuip'], riddle: [
+      'Hier poets je je tanden en was je je haar,',
+      'de spiegel beslaat en de handdoek ligt klaar.',
+      'Ik nam er vanmiddag een lekker warm bad,',
+      'en toen vergat ik iets. Raad eens wat.'
+    ] },
+    hint: 's8-h',
+    outro: { id: 's8-o', next: 'We gaan zoeken' }
+  },
+  {
+    title: 'De verloren zak', type: 'photo', finale: true,
+    intro: ['s9-01', 's9-02'],
+    action: { label: 'Gevonden? Maak een laatste foto met de zak.', button: 'Foto met de zak', skip: 'Geen foto, we willen de cadeaus' },
+    hint: 's9-h',
+    outro: { id: 's9-o', final: true, say: 'Daar is hij. Dan heb ik nog één gedicht voor jullie.', poem: [
+      'Lieve Jac en Lianne, wat hebben jullie gezocht,',
+      'van de trap tot de badkamer, overal waar het mocht.',
+      'Jullie zongen bij Wim en Lisette, Ozosnel kreeg zijn eten,',
+      'en wie het meeste snoept, dat zal Piet niet vergeten.',
+      '',
+      'Al die jaren speelden jullie hier zelf voor Sint,',
+      'met een schoen bij de kachel voor ieder kind.',
+      'Daarom draaiden jullie kinderen het om, voor één keer:',
+      'wie altijd geeft, die krijgt nu ook eens wat weer.',
+      '',
+      'Dus maak die zak maar open, hij zit tot de rand toe vol,',
+      'met liefde van jullie kinderen, en een flinke dosis lol.',
+      'Een fijne pakjesavond, van mij en van Piet.',
+      'En die zak? Die vergeet hij volgend jaar niet.'
+    ] }
+  }
+];
+const WRONG = ['x-fout1', 'x-fout2', 'x-fout3'];
+const NICE = ['x-foto1', 'x-foto2'];
+
+/* ================================================================ */
+const KEY = 'sint-speurtocht-v2';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+function h(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (v === true) n.setAttribute(k, '');
+    else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    n.append(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return n;
+}
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+const matches = (input, answers) => { const x = norm(input); return x.length > 1 && answers.some(a => x.includes(norm(a))); };
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const line = id => LINES[id] || { who: 'piet', text: '' };
+
+/* ---------- Opslag op de telefoon ---------- */
+const Store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
+  set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+};
+const DB = (() => {
+  let p = null;
+  function open() {
+    if (p) return p;
+    p = new Promise(res => {
+      try {
+        const r = indexedDB.open('sint-speurtocht-v2', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('media');
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => res(null);
+        r.onblocked = () => res(null);
+      } catch (e) { res(null); }
+    });
+    return p;
+  }
+  async function run(mode, fn) {
+    const db = await open();
+    if (!db) return null;
+    return new Promise(res => {
+      try {
+        const t = db.transaction('media', mode);
+        const r = fn(t.objectStore('media'));
+        t.oncomplete = () => res(r ? (r.result ?? null) : true);
+        t.onerror = t.onabort = () => res(null);
+      } catch (e) { res(null); }
+    });
+  }
+  return {
+    put: (k, v) => run('readwrite', s => s.put(v, k)),
+    get: k => run('readonly', s => s.get(k)),
+    clear: () => run('readwrite', s => s.clear())
+  };
+})();
+
+const media = {}; // stap -> {blob, kind, url, confirmed, uploaded}
+function saveRec(i) { const m = media[i]; return DB.put('m' + i, { blob: m.blob, kind: m.kind, confirmed: !!m.confirmed, uploaded: !!m.uploaded }); }
+async function loadMedia() {
+  for (let i = 0; i < STEPS.length; i++) {
+    if (!['photo', 'video'].includes(STEPS[i].type)) continue;
+    const rec = await DB.get('m' + i);
+    if (rec && rec.blob) media[i] = { ...rec, url: URL.createObjectURL(rec.blob) };
+  }
+}
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const sc = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+    return b || file;
+  } catch (e) { return file; }
+}
+async function saveMedia(i, file, kind) {
+  const blob = kind === 'image' ? await shrink(file) : file;
+  if (media[i] && media[i].url) URL.revokeObjectURL(media[i].url);
+  media[i] = { blob, kind, url: URL.createObjectURL(blob), confirmed: false, uploaded: false };
+  await saveRec(i);
+}
+function confirmMedia(i) {
+  const m = media[i];
+  if (!m || m.confirmed) return;
+  m.confirmed = true;
+  saveRec(i).then(() => Upload.run());
+}
+
+/* ---------- Upload naar Google Drive ---------- */
+function ext(type, kind) {
+  if (/quicktime/.test(type)) return '.mov';
+  if (/webm/.test(type)) return '.webm';
+  if (/png/.test(type)) return '.png';
+  if (/heic/.test(type)) return '.heic';
+  return kind === 'video' ? '.mp4' : '.jpg';
+}
+const Upload = (() => {
+  let busy = false, retry = null, offline = false;
+  const CHUNK = 4 * 1024 * 1024; // veelvoud van 256 KB, eis van Google Drive
+  const enabled = /^https:\/\//.test(UPLOAD_URL);
+  const todo = () => Object.keys(media).map(Number).filter(i => media[i].confirmed && !media[i].uploaded);
+  function pill() {
+    const el = $('#drive');
+    if (!enabled) { el.hidden = true; return; }
+    const n = todo().length;
+    const done = Object.values(media).some(m => m.uploaded);
+    el.className = 'drive' + (n ? ' busy' : done ? ' ok' : '');
+    if (n && (offline || !navigator.onLine)) el.textContent = 'Drive: wacht op internet';
+    else if (n) el.textContent = 'Drive: opslaan (' + n + ')';
+    else if (done) el.textContent = 'Drive: opgeslagen';
+    el.hidden = !n && !done;
+  }
+  function b64(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(',')[1] || '');
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+  async function post(o) {
+    const r = await fetch(UPLOAD_URL, { method: 'POST', body: JSON.stringify(Object.assign({ token: UPLOAD_TOKEN }, o)) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'upload');
+    return j;
+  }
+  async function one(i) {
+    const m = media[i], blob = m.blob;
+    if (!blob || !blob.size) return;
+    const type = blob.type || (m.kind === 'video' ? 'video/mp4' : 'image/jpeg');
+    const name = String(i + 1).padStart(2, '0') + ' ' + STEPS[i].title + ext(type, m.kind);
+    const s = await post({ action: 'start', name, mimeType: type, size: blob.size });
+    let off = 0;
+    while (off < blob.size) {
+      const part = blob.slice(off, off + CHUNK);
+      const r = await post({ action: 'chunk', session: s.session, offset: off, size: blob.size, mimeType: type, data: await b64(part) });
+      off += part.size;
+      if (r.done) break;
+    }
+  }
+  async function run() {
+    if (!enabled || busy) return;
+    busy = true; clearTimeout(retry);
+    try {
+      for (;;) {
+        const list = todo();
+        pill();
+        if (!list.length) break;
+        try {
+          await one(list[0]);
+          offline = false;
+          media[list[0]].uploaded = true;
+          await saveRec(list[0]);
+        } catch (e) {
+          offline = true;
+          retry = setTimeout(run, 20000);
+          break;
+        }
+      }
+    } finally { busy = false; pill(); }
+  }
+  addEventListener('online', () => { offline = false; run(); });
+  return { run, pill };
+})();
+
+/* ---------- Stemmen ---------- */
+let muted = !!Store.get().muted;
+const chars = { sint: $('#sint'), piet: $('#piet') };
+function talk(who, on) { chars[who] && chars[who].classList.toggle('talking', on); }
+const Voice = (() => {
+  const a = new Audio();
+  a.preload = 'auto';
+  a.setAttribute('playsinline', '');
+  let cur = null;
+  a.addEventListener('playing', () => { if (cur) talk(cur, true); });
+  ['pause', 'ended', 'error'].forEach(ev => a.addEventListener(ev, () => { if (cur) talk(cur, false); }));
+  return {
+    play(id, who) {
+      talk('sint', false); talk('piet', false);
+      cur = who;
+      if (muted || !id) { try { a.pause(); } catch (e) {} return false; }
+      try {
+        a.src = 'a_' + id + '.m4a';
+        const p = a.play();
+        if (p && p.catch) p.catch(() => talk(who, false));
+        return true;
+      } catch (e) { return false; }
+    },
+    stop() { try { a.pause(); } catch (e) {} talk('sint', false); talk('piet', false); }
+  };
+})();
+function preloadAudio() {
+  const ids = Object.keys(LINES);
+  let k = 0;
+  const next = () => { if (k >= ids.length) return; fetch('a_' + ids[k++] + '.m4a').catch(() => {}).finally(next); };
+  next();
+}
+
+/* ---------- Spraakwolk ---------- */
+let typeTok = 0, last = null, bubbleFull = '';
+function say(who, text, id) {
+  last = { who, text, id };
+  chars.sint.classList.toggle('active', who === 'sint');
+  chars.piet.classList.toggle('active', who === 'piet');
+  const b = $('#bubble');
+  b.classList.toggle('from-sint', who === 'sint');
+  b.classList.toggle('from-piet', who === 'piet');
+  $('#bname').textContent = who === 'sint' ? 'Sinterklaas' : 'Piet';
+  const playing = Voice.play(id, who);
+  typeText(text, who, !playing);
+}
+function sayLine(id) { const l = line(id); say(l.who, l.text, id); }
+function typeText(text, who, mouth) {
+  const node = $('#btext');
+  const tok = ++typeTok;
+  bubbleFull = text;
+  if (reduced) { node.textContent = text; return; }
+  node.textContent = '';
+  let i = 0;
+  if (mouth) talk(who, true);
+  const tick = () => {
+    if (tok !== typeTok) { if (mouth) talk(who, false); return; }
+    i += 2;
+    node.textContent = text.slice(0, i);
+    if (i < text.length) setTimeout(tick, 26);
+    else if (mouth) talk(who, false);
+  };
+  tick();
+}
+$('#bubble').addEventListener('click', e => {
+  if (e.target.closest('#replay')) return;
+  typeTok++; $('#btext').textContent = bubbleFull;
+});
+$('#replay').addEventListener('click', () => {
+  if (!last) return;
+  if (!Voice.play(last.id, last.who)) { const w = last.who; talk(w, true); setTimeout(() => talk(w, false), 1200); }
+});
+
+/* ---------- Spelstatus ---------- */
+const saved = Store.get();
+const S = { step: 0, phase: 'start', line: 0, q: 0, answered: false };
+function persist() {
+  const o = Store.get();
+  o.muted = muted;
+  if (S.phase !== 'start') { o.step = S.step; o.phase = S.phase; }
+  Store.set(o);
+}
+function go(step, phase) {
+  S.step = Math.max(0, Math.min(step, STEPS.length - 1));
+  S.phase = phase; S.line = 0; S.q = 0; S.answered = false;
+  persist();
+  render();
+  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+}
+
+const panel = $('#panel');
+function setPanel(...nodes) { panel.replaceChildren(h('section', { class: 'card pop' }, ...nodes)); }
+function head(eyebrow, title) { return h('div', { class: 'head' }, h('span', { class: 'eyebrow', text: eyebrow }), h('h2', { text: title })); }
+const stepLabel = i => 'Opdracht ' + (i + 1) + ' van ' + STEPS.length;
+
+function renderProgress() {
+  const dots = STEPS.map((_, i) => {
+    let cls = 'dot';
+    if (S.phase !== 'start') {
+      if (i < S.step || (i === S.step && S.phase === 'outro')) cls += ' done';
+      else if (i === S.step) cls += ' now';
+    }
+    return h('span', { class: cls });
+  });
+  const label = S.phase === 'start' ? 'Start' : (S.phase === 'outro' && STEPS[S.step].finale ? 'Klaar!' : (S.step + 1) + ' / ' + STEPS.length);
+  $('#progress').replaceChildren(...dots, h('span', { class: 'label', text: label }));
+}
+
+function render() {
+  renderProgress();
+  if (S.phase === 'start') return renderStart();
+  const st = STEPS[S.step];
+  if (S.phase === 'intro') return renderIntro(st, S.step);
+  if (S.phase === 'action') return renderAction(st, S.step);
+  if (S.phase === 'outro') return renderOutro(st, S.step);
+}
+
+/* ---------- Start ---------- */
+function renderStart() {
+  const resume = saved.phase && (saved.step > 0 || saved.phase !== 'intro');
+  chars.piet.classList.add('active'); chars.sint.classList.remove('active');
+  $('#bubble').className = 'bubble from-piet';
+  $('#bname').textContent = 'Piet';
+  $('#btext').textContent = 'Psst... is daar iemand? Ik heb hulp nodig!';
+  const begin = () => {
+    chars.piet.classList.remove('enter'); void chars.piet.offsetWidth; chars.piet.classList.add('enter');
+    preloadAudio();
+    go(0, 'intro');
+  };
+  const nodes = [
+    h('div', { class: 'head' }, h('span', { class: 'eyebrow', text: 'Sinterklaasavond' }), h('h1', { text: 'De Verloren Zak van Piet' })),
+    h('p', { text: 'Een speurtocht voor Jac en Lianne. Vanavond zijn jullie de hulppieten!' }),
+    h('p', { class: 'muted', text: 'Zet het geluid van de telefoon hard: Sint en Piet praten tegen jullie. Duurt ongeveer drie kwartier, binnen en buiten. Houd een jas in de buurt.' })
+  ];
+  if (resume) {
+    nodes.push(
+      h('button', { class: 'btn gold', type: 'button', onclick: () => { preloadAudio(); go(saved.step, saved.phase); }, text: 'Verder bij opdracht ' + (saved.step + 1) }),
+      h('button', { class: 'link', type: 'button', onclick: openSheet, text: 'Opnieuw beginnen' })
+    );
+  } else {
+    nodes.push(h('button', { class: 'btn big', type: 'button', onclick: begin, text: 'Start de speurtocht' }));
+  }
+  setPanel(...nodes);
+}
+
+/* ---------- Intro ---------- */
+function renderIntro(st, i) {
+  sayLine(st.intro[S.line]);
+  const lastLine = S.line >= st.intro.length - 1;
+  setPanel(
+    head(stepLabel(i), st.title),
+    h('button', { class: 'btn' + (lastLine ? ' gold' : ''), type: 'button', onclick: () => {
+      if (lastLine) { S.phase = 'action'; persist(); render(); }
+      else { S.line++; renderIntro(st, i); }
+    }, text: lastLine ? 'Aan de slag!' : 'Verder' }),
+    S.line > 0 ? h('button', { class: 'link', type: 'button', onclick: () => { S.line--; renderIntro(st, i); }, text: 'Terug' }) : null
+  );
+}
+
+/* ---------- Opdrachten ---------- */
+const hintBtn = id => h('button', { class: 'help', type: 'button', onclick: () => sayLine(id), text: 'Piet, help!' });
+const camIcon = video => {
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) s.setAttribute(k, v);
+  (video ? ['M15 10l5-3v10l-5-3z', 'M3 7h12v10H3z'] : ['M4 8h3l2-3h6l2 3h3v11H4z', 'M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'])
+    .forEach(x => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', x); s.append(p); });
+  return s;
+};
+
+function renderAction(st, i) {
+  if (st.type === 'photo' || st.type === 'video') return mediaAction(st, i);
+  if (st.type === 'riddle') return riddleAction(st, i);
+  if (st.type === 'code') return codeAction(st, i);
+  if (st.type === 'quiz') return quizAction(st, i);
+}
+
+function polaroid(m, caption) {
+  return h('figure', { class: 'polaroid' },
+    m.kind === 'video'
+      ? h('video', { src: m.url, controls: true, playsinline: true, preload: 'metadata' })
+      : h('img', { src: m.url, alt: caption || 'Jullie foto' }),
+    caption ? h('figcaption', { text: caption }) : null);
+}
+
+function mediaAction(st, i) {
+  const isVid = st.type === 'video';
+  const id = 'cam-' + i;
+  const m = media[i];
+  let lbl;
+  const input = h('input', { type: 'file', id, class: 'sr', accept: isVid ? 'video/*' : 'image/*', onchange: async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (lbl) lbl.textContent = 'Even geduld...';
+    await saveMedia(i, f, isVid ? 'video' : 'image');
+    sayLine(pick(NICE));
+    render();
+  } });
+  const nodes = [head(stepLabel(i), st.title), h('p', { text: st.action.label })];
+  if (st.action.list) nodes.push(h('ol', { class: 'steps' }, st.action.list.map(t => h('li', { text: t }))));
+  if (m) {
+    nodes.push(polaroid(m),
+      h('div', { class: 'row' },
+        h('label', { class: 'btn ghost', for: id, text: isVid ? 'Opnieuw filmen' : 'Nieuwe foto' }),
+        h('button', { class: 'btn gold', type: 'button', onclick: () => { confirmMedia(i); go(i, 'outro'); }, text: 'Laat zien aan Sint' })));
+  } else {
+    lbl = h('span', { text: st.action.button });
+    nodes.push(h('label', { class: 'btn big', for: id }, camIcon(isVid), lbl));
+    if (st.action.skip) nodes.push(h('button', { class: 'link', type: 'button', onclick: () => go(i, 'outro'), text: st.action.skip }));
+  }
+  nodes.push(input, hintBtn(st.hint));
+  setPanel(...nodes);
+}
+
+function scroll(lines, from, cls) {
+  return h('div', { class: 'scroll' + (cls ? ' ' + cls : '') },
+    from ? h('div', { class: 'from', text: from }) : null,
+    h('div', { class: 'lines' }, lines.map(l => l ? h('p', { text: l }) : h('p', { class: 'gap' }))));
+}
+
+function answerForm(id, placeholder, answers, onOk) {
+  const field = h('input', { class: 'field', id, type: 'text', placeholder, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done' });
+  return h('form', { onsubmit: e => {
+    e.preventDefault();
+    if (matches(field.value, answers)) { field.blur(); onOk(); }
+    else {
+      sayLine(pick(WRONG));
+      field.classList.remove('shake'); void field.offsetWidth; field.classList.add('shake');
+      field.select();
+    }
+  } }, h('label', { class: 'sr', for: id, text: placeholder }), field,
+     h('button', { class: 'btn gold', type: 'submit', text: 'Controleer' }));
+}
+
+function riddleAction(st, i) {
+  const a = st.action;
+  say('piet', 'Luister goed...', a.read);
+  setPanel(
+    head(stepLabel(i), st.title),
+    scroll(a.riddle, 'Het raadsel van Piet', 'riddle'),
+    answerForm('ans-' + i, 'Wat is het antwoord?', a.answers, () => { burst(40); go(i, 'outro'); }),
+    hintBtn(st.hint)
+  );
+}
+
+function codeAction(st, i) {
+  setPanel(
+    head(stepLabel(i), st.title),
+    h('p', { text: 'Typ het woord dat op het briefje staat. Hoofdletters maken niet uit.' }),
+    answerForm('code-' + i, st.action.prompt, st.action.answers, () => go(i, 'outro')),
+    hintBtn(st.hint)
+  );
+}
+
+function quizAction(st, i) {
+  const qs = st.action.questions;
+  const q = qs[S.q];
+  sayLine(q.q);
+  const opts = h('div', { class: 'opts' });
+  const next = h('button', { class: 'btn gold', type: 'button', hidden: true,
+    onclick: () => { if (S.q < qs.length - 1) { S.q++; S.answered = false; quizAction(st, i); } else go(i, 'outro'); },
+    text: S.q < qs.length - 1 ? 'Volgende vraag' : 'Klaar!' });
+  q.options.forEach(([label, fb, ok]) => {
+    const b = h('button', { class: 'opt', type: 'button', text: label, onclick: () => {
+      if (S.answered) return;
+      S.answered = true;
+      opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
+      b.classList.add(ok === false ? 'no' : 'ok');
+      if (ok === false) { const r = q.options.findIndex(x => x[2] === true); if (r >= 0) opts.children[r].classList.add('ok'); }
+      else burst(30);
+      sayLine(fb);
+      next.hidden = false;
+    } });
+    opts.append(b);
+  });
+  setPanel(head(stepLabel(i), st.title),
+    h('span', { class: 'qcount', text: 'Vraag ' + (S.q + 1) + ' van ' + qs.length }),
+    h('h2', { text: line(q.q).text.replace(/^(Eerste|Tweede|Laatste) vraag\.\s*/, '') }), opts, next, hintBtn(st.hint));
+}
+
+/* ---------- Beloning ---------- */
+function shareBlock(m, name) {
+  const tip = h('p', { class: 'tip', text: m.kind === 'image'
+    ? 'Houd de foto ingedrukt om hem te bewaren.'
+    : 'Het filmpje wordt ook in de Drive van de organisatie bewaard.' });
+  let file = null, can = false;
+  try {
+    const type = m.blob.type || (m.kind === 'video' ? 'video/mp4' : 'image/jpeg');
+    file = new File([m.blob], name + ext(type, m.kind), { type });
+    can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  } catch (e) {}
+  if (!can) return tip;
+  const btn = h('button', { class: 'btn ghost', type: 'button', text: 'Deel of bewaar', onclick: async () => {
+    try { await navigator.share({ files: [file], title: 'De Verloren Zak van Piet' }); }
+    catch (e) { if (e && e.name !== 'AbortError') btn.replaceWith(tip); }
+  } });
+  return btn;
+}
+
+function renderOutro(st, i) {
+  const o = st.outro;
+  say(line(o.id).who, o.say || line(o.id).text, o.id);
+  burst(o.poem ? (o.final ? 260 : 150) : 60);
+  const who = line(o.id).who;
+  const nodes = [head(stepLabel(i), o.final ? 'Gevonden!' : st.title)];
+  if (o.poem) {
+    nodes.push(scroll(o.poem, who === 'sint' ? 'Een gedicht van Sinterklaas' : 'Een rijmpje van Piet'));
+    nodes.push(h('button', { class: 'link', type: 'button', onclick: () => say(who, o.say, o.id), text: 'Lees het nog eens voor' }));
+  }
+  if (media[i] && !o.final) nodes.push(polaroid(media[i], st.title), shareBlock(media[i], norm(st.title)));
+  if (o.final) {
+    const keys = Object.keys(media).map(Number).sort((a, b) => a - b);
+    if (keys.length) {
+      nodes.push(h('div', { class: 'head' }, h('span', { class: 'eyebrow', text: 'Jullie avond' }), h('h2', { text: 'Het fotoboek van Piet' })));
+      nodes.push(h('div', { class: 'collage' }, keys.map(k => polaroid(media[k], STEPS[k].title))));
+    }
+    nodes.push(h('p', { class: 'end', text: 'Maak de zak maar open!' }));
+  } else {
+    nodes.push(h('button', { class: 'btn', type: 'button', onclick: () => go(i + 1, 'intro'), text: o.next || 'Volgende opdracht' }));
+  }
+  setPanel(...nodes);
+}
+
+/* ---------- Spelleider-menu ---------- */
+function openSheet() {
+  $('#jumps').replaceChildren(...STEPS.map((st, i) =>
+    h('button', { class: 'jump', type: 'button', onclick: () => { closeSheet(); go(i, 'intro'); } },
+      h('b', { text: String(i + 1) }), h('span', { text: st.title }))));
+  const box = $('#resetbox');
+  const ask = () => box.replaceChildren(h('div', { class: 'confirm' },
+    h('p', { text: 'Alles wissen en opnieuw beginnen? De foto’s en filmpjes op deze telefoon zijn dan weg. Wat al in Drive staat, blijft daar.' }),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn ghost', type: 'button', onclick: idle, text: 'Annuleer' }),
+      h('button', { class: 'btn', type: 'button', onclick: resetAll, text: 'Ja, wis alles' }))));
+  const idle = () => box.replaceChildren(h('button', { class: 'btn ghost', type: 'button', onclick: ask, text: 'Opnieuw beginnen' }));
+  idle();
+  $('#sheet').hidden = false;
+  $('#sheet-close').focus();
+}
+function closeSheet() { $('#sheet').hidden = true; }
+async function resetAll() {
+  Voice.stop();
+  Object.keys(media).forEach(k => { try { URL.revokeObjectURL(media[k].url); } catch (e) {} delete media[k]; });
+  await DB.clear();
+  Store.set({ muted });
+  delete saved.step; delete saved.phase;
+  closeSheet();
+  S.phase = 'start'; S.step = 0;
+  Upload.pill();
+  render();
+}
+$('#sheet-close').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
+(() => {
+  const b = $('#brand'); let t = null, taps = 0, tapT = null;
+  const clear = () => { clearTimeout(t); t = null; };
+  b.addEventListener('pointerdown', () => { clear(); t = setTimeout(() => { clear(); openSheet(); }, 900); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, clear));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('click', () => { taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 600); if (taps >= 5) { taps = 0; openSheet(); } });
+})();
+
+/* ---------- Geluidsknop ---------- */
+function renderMute() {
+  const m = $('#mute');
+  m.setAttribute('aria-label', muted ? 'Geluid aan' : 'Geluid uit');
+  m.innerHTML = muted
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+}
+$('#mute').addEventListener('click', () => { muted = !muted; if (muted) Voice.stop(); persist(); renderMute(); });
+
+/* ---------- Sneeuw ---------- */
+(() => {
+  if (reduced) return;
+  const c = $('#snow'), x = c.getContext('2d');
+  let W, H;
+  const flakes = [];
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = c.width = innerWidth * d; H = c.height = innerHeight * d; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 70; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.4, s: 0.0006 + Math.random() * 0.0012, w: Math.random() * 6.28 });
+  const draw = () => {
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = 'rgba(243,242,255,.55)';
+    const d = Math.min(2, devicePixelRatio || 1);
+    for (const f of flakes) {
+      f.y += f.s; f.w += 0.01;
+      if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+      x.beginPath(); x.arc((f.x + Math.sin(f.w) * 0.01) * W, f.y * H, f.r * d, 0, 6.283); x.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+})();
+
+/* ---------- Pepernoten & confetti ---------- */
+const burst = (() => {
+  const c = $('#confetti'), x = c.getContext('2d');
+  let parts = [], running = false, d = 1;
+  const size = () => { d = Math.min(2, devicePixelRatio || 1); c.width = innerWidth * d; c.height = innerHeight * d; };
+  size(); addEventListener('resize', size);
+  const COLORS = ['#c41f2e', '#eab54a', '#f8dc92', '#f3f2ff', '#2c8a74', '#f0a23a'];
+  function loop() {
+    x.clearRect(0, 0, c.width, c.height);
+    parts = parts.filter(p => p.y < c.height + 40);
+    for (const p of parts) {
+      p.vy += 0.18 * d; p.vx *= 0.995; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.rot);
+      if (p.nut) {
+        x.fillStyle = '#9a5b2a'; x.beginPath(); x.arc(0, 0, p.r, 0, 6.283); x.fill();
+        x.fillStyle = '#6e3d18'; x.beginPath(); x.arc(-p.r * .3, -p.r * .2, p.r * .22, 0, 6.283); x.arc(p.r * .35, p.r * .25, p.r * .18, 0, 6.283); x.fill();
+      } else { x.fillStyle = p.c; x.fillRect(-p.r, -p.r * .45, p.r * 2, p.r * .9); }
+      x.restore();
+    }
+    if (parts.length) requestAnimationFrame(loop); else { running = false; x.clearRect(0, 0, c.width, c.height); }
+  }
+  return n => {
+    if (reduced) return;
+    for (let i = 0; i < n; i++) {
+      const nut = Math.random() < 0.4;
+      parts.push({ x: c.width * (0.15 + Math.random() * 0.7), y: -20 - Math.random() * c.height * 0.4,
+        vx: (Math.random() - 0.5) * 5 * d, vy: Math.random() * 3 * d, r: (nut ? 5 + Math.random() * 3 : 4 + Math.random() * 4) * d,
+        rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25, c: COLORS[i % COLORS.length], nut });
+    }
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  };
+})();
+
+/* ---------- Opstarten ---------- */
+renderMute();
+render();
+loadMedia().then(() => { Upload.pill(); Upload.run(); });
+
+</script>
+</body>
+</html>

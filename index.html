@@ -246,6 +246,25 @@ img,video{max-width:100%}
 .steps{margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:6px; font-weight:700}
 .steps li::marker{color:var(--goud); font-family:var(--f-display)}
 
+/* Vunzige Sint & Piet */
+.sint .eye-l{transform-box:fill-box; transform-origin:center; animation:wink 6s infinite}
+.sint .brow-r{transform-box:fill-box; transform-origin:center; animation:brow 6s infinite}
+.piet .brows{transform-box:fill-box; transform-origin:center; animation:brow 5s 1.5s infinite}
+.piet.talking .brows{animation:waggle .26s ease-in-out infinite alternate}
+@keyframes wink{0%,70%,79%,100%{transform:scaleY(1)}73%,76%{transform:scaleY(.12)}}
+@keyframes brow{0%,68%,82%,100%{transform:translateY(0)}72%,78%{transform:translateY(-4px)}}
+@keyframes waggle{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.hearts{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.hearts span{position:absolute; bottom:24px; width:16px; height:16px; opacity:0; animation:float 8s ease-in infinite;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff5a7a' d='M12 21s-7-4.4-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.6 1.3 5.5 3.3 1.9-2 3.3-3.3 5.5-3.3 3.9 0 5.7 4.1 4 7.5C19 16.6 12 21 12 21z'/></svg>") no-repeat center/contain}
+.hearts span:nth-child(1){left:18%; animation-delay:0s}
+.hearts span:nth-child(2){left:34%; animation-delay:2.6s; width:12px; height:12px}
+.hearts span:nth-child(3){left:48%; animation-delay:5.1s}
+.hearts span:nth-child(4){left:62%; animation-delay:1.3s; width:11px; height:11px}
+.hearts span:nth-child(5){left:76%; animation-delay:3.9s}
+.hearts span:nth-child(6){left:88%; animation-delay:6.4s; width:13px; height:13px}
+@keyframes float{0%{transform:translateY(0) scale(.6) rotate(0); opacity:0}12%{opacity:.85}100%{transform:translateY(-190px) scale(1.15) rotate(18deg); opacity:0}}
+
 </style>
 </head>
 <body>
@@ -264,6 +283,7 @@ img,video{max-width:100%}
 
   <div class="stage" aria-hidden="true">
     <div class="moon"></div>
+    <div class="hearts"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <svg class="roofs" viewBox="0 0 400 70" preserveAspectRatio="none">
       <path d="M0 70 L0 38 L40 14 L80 38 L80 26 L92 26 L92 44 L120 30 L160 46 L160 70 Z"/>
       <path d="M150 70 L150 44 L200 22 L250 44 L250 70 Z"/>
@@ -287,11 +307,13 @@ img,video{max-width:100%}
         <circle cx="90" cy="94" r="28" fill="#f2c6a3"/>
         <path d="M60 96 C58 134 70 166 90 174 C110 166 122 134 120 96 C112 112 101 116 90 116 C79 116 68 112 60 96 Z" fill="#fbfbff"/>
         <path d="M66 120 C70 140 78 152 90 156 C102 152 110 140 114 120" fill="none" stroke="#e3e3f0" stroke-width="2"/>
-        <circle cx="73" cy="102" r="6" fill="#f08a8a" opacity=".45"/><circle cx="107" cy="102" r="6" fill="#f08a8a" opacity=".45"/>
-        <g class="eyes"><ellipse cx="81" cy="90" rx="3.2" ry="3.8" fill="#2a1a12"/><ellipse cx="99" cy="90" rx="3.2" ry="3.8" fill="#2a1a12"/></g>
-        <path d="M75 82 Q81 78 87 82 M93 82 Q99 78 105 82" stroke="#fbfbff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="73" cy="102" r="7" fill="#f06a7a" opacity=".6"/><circle cx="107" cy="102" r="7" fill="#f06a7a" opacity=".6"/>
+        <g class="eyes"><ellipse class="eye-l" cx="82.5" cy="90" rx="3.2" ry="3.8" fill="#2a1a12"/><ellipse cx="100.5" cy="90" rx="3.2" ry="3.8" fill="#2a1a12"/></g>
+        <path d="M75 82 Q81 79 87 83" stroke="#fbfbff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path class="brow-r" d="M93 79 Q99 72 106 77" stroke="#fbfbff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         <ellipse class="mouth" cx="90" cy="115" rx="5.5" ry="3.6" fill="#7a2a2a"/>
         <path d="M74 108 C80 101 88 103 90 107 C92 103 100 101 106 108 C100 113 93 111 90 109 C87 111 80 113 74 108 Z" fill="#ebebf6"/>
+        <g class="kiss" transform="translate(99 95) rotate(-14) scale(1.2)"><path d="M0 3 Q3 -1 6 2 Q9 -1 12 3 Q6 4 0 3 Z" fill="#e0245e"/><path d="M0 3 Q6 9 12 3 Q6 5 0 3 Z" fill="#c4174d"/></g>
         <path d="M62 74 L62 44 C62 24 80 8 90 2 C100 8 118 24 118 44 L118 74 Z" fill="#c41f2e" stroke="#e7b347" stroke-width="4" stroke-linejoin="round"/>
         <rect x="60" y="64" width="60" height="11" rx="2" fill="#e7b347"/>
         <path d="M90 22 V54 M79 35 H101" stroke="#e7b347" stroke-width="5.5" stroke-linecap="round"/>
@@ -320,8 +342,13 @@ img,video{max-width:100%}
           <ellipse cx="79" cy="105" rx="5" ry="6" fill="#fff"/><ellipse cx="101" cy="105" rx="5" ry="6" fill="#fff"/>
           <circle cx="80" cy="106" r="3.2" fill="#2a1a12"/><circle cx="102" cy="106" r="3.2" fill="#2a1a12"/>
           <circle cx="81" cy="104.5" r="1.1" fill="#fff"/><circle cx="103" cy="104.5" r="1.1" fill="#fff"/>
+          <path d="M73.6 105 A5.4 6.2 0 0 1 84.4 105 Z" fill="#e7b08a"/><path d="M95.6 105 A5.4 6.2 0 0 1 106.4 105 Z" fill="#e7b08a"/>
+          <path d="M73.6 105 L84.4 105 M95.6 105 L106.4 105" stroke="#3a2418" stroke-width="1.6" stroke-linecap="round"/>
         </g>
-        <path class="mouth" d="M77 124 Q90 140 103 124 Q90 131 77 124 Z" fill="#7a2a2a"/>
+        <g class="brows"><path d="M72 96 Q79 90 86 94 M94 94 Q101 90 108 96" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+        <path class="mouth" d="M78 123 Q92 138 104 121 Q92 130 78 123 Z" fill="#7a2a2a"/>
+        <g transform="translate(64 112) rotate(12) scale(1.15)"><path d="M0 3 Q3 -1 6 2 Q9 -1 12 3 Q6 4 0 3 Z" fill="#e0245e"/><path d="M0 3 Q6 9 12 3 Q6 5 0 3 Z" fill="#c4174d"/></g>
+        <g transform="translate(104 140) rotate(-18) scale(1.15)"><path d="M0 3 Q3 -1 6 2 Q9 -1 12 3 Q6 4 0 3 Z" fill="#e0245e"/><path d="M0 3 Q6 9 12 3 Q6 5 0 3 Z" fill="#c4174d"/></g>
         <path d="M50 92 C52 64 122 58 130 84 C112 90 72 94 50 92 Z" fill="#6b3fa0"/>
         <ellipse cx="90" cy="90" rx="44" ry="10" fill="#5a3389" transform="rotate(-6 90 90)"/>
         <path d="M118 76 C138 52 158 46 168 34 C160 58 142 74 122 84 Z" fill="#e23b4a"/>
@@ -358,31 +385,31 @@ img,video{max-width:100%}
    ================================================================ */
 const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbxYIN7BAQ24MaRsOxBQIV5jR7dfJV4b4eZ9l9W5lZ7Iae5AGquqMHZ0vIveFh33yroIUQ/exec';
 const UPLOAD_TOKEN = '5KbV90Dvg_2qWa3Qz3IgqBON';
-const LINES = {"s1-01": {"who": "piet", "text": "Psst. Jac? Lianne? O, gelukkig, jullie zijn thuis. Ik heb een probleem. Een groot probleem. De zak met cadeautjes is weg. Hij stond net nog bij de schoorsteen. Ik draaide me om, en weg was hij."}, "s1-02": {"who": "sint", "text": "Rustig maar, Piet. Ik weet wel wie ons kan helpen. Jac en Lianne. Die stoppen al jaren cadeautjes in schoenen, dus die weten precies hoe het werkt."}, "s1-03": {"who": "sint", "text": "Jac, Lianne, vanavond draaien we het om. Willen jullie mijn hulppieten zijn?"}, "s1-04": {"who": "piet", "text": "Dan moet ik jullie wel eerst inschrijven. Maak samen een selfie. Met je beste hulppietengezicht graag."}, "s1-h": {"who": "piet", "text": "Arm uitstrekken, allebei in beeld. En lachen, hè."}, "s1-o": {"who": "sint", "text": "Zo. Die gaat in mijn grote boek. Luister maar. Al jaren speelden jullie hier stiekem voor Sint, met pepernoten en pakjes voor ieder kind. Maar vanavond draai ik de rollen eens om: nu zijn jullie de zoekenden. Vraag niet waarom. Welkom, hulppieten, jullie staan in mijn boek. En nu aan de slag, want de zak is nog zoek."}, "s2-01": {"who": "piet", "text": "Ik heb overal gezocht. Maar ik denk dat ik onderweg een briefje heb laten vallen. Ergens hier in huis. Ik weet alleen nog een raadseltje."}, "s2-r": {"who": "piet", "text": "Luister goed. Ik heb heel veel treden en ik sta altijd stil, toch breng ik je naar boven, als je dat wil. Je loopt over mij heen, elke avond naar bed. Daar heeft Piet zijn briefje per ongeluk neergezet."}, "s2-h": {"who": "piet", "text": "Je loopt er elke avond overheen, op weg naar bed."}, "s2-o": {"who": "piet", "text": "De trap! Natuurlijk. Daar ben ik vanmiddag met de zak op en neer gerend. Toen moet het briefje eruit gevallen zijn. Snel, ga kijken. Er staat een geheim woord op."}, "s3-01": {"who": "piet", "text": "Hebben jullie het? Wat staat erop? Typ het maar in."}, "s3-h": {"who": "piet", "text": "Kijk op elke tree. Het briefje is rood."}, "s3-o": {"who": "piet", "text": "Mijter! Dat is hem. Ik heb er een rijmpje voor gemaakt. Op de trap, tussen de treden, lag het daar, het briefje van Piet. Zo, dat is alvast klaar. Mijter stond erop, net als de hoed van de Sint. Wie zoekt, die vindt. Dat weet ieder kind."}, "s4-01": {"who": "piet", "text": "Hoor je dat? Daar buiten hinnikt iemand. Dat is Ozosnel. Hij heeft honger, en een paard met honger zoekt niet mee. Pak een wortel uit de koelkast in de bijkeuken en leg hem buiten bij de voordeur. Maak daarna een foto, met jullie erbij."}, "s4-02": {"who": "sint", "text": "Doe wel even een jas aan. Ik wil geen verkouden hulppieten."}, "s4-h": {"who": "piet", "text": "Kijk in de koelkast in de bijkeuken. En geen wortel? Een appel vindt hij ook lekker."}, "s4-o": {"who": "sint", "text": "Kijk eens hoe blij hij is. Ozosnel smikkelt de wortel tevreden, maar hij snuift ook nog iets. Daar is vast een reden. Hij heeft iets geroken, zegt hij, heel zacht: de geur van de zak. Die is dichterbij dan je dacht."}, "s5-01": {"who": "piet", "text": "Voor we verder gaan, wil ik wel even weten of jullie echte hulppieten zijn. Drie vragen. Ik schrijf alles op."}, "s5-q1": {"who": "piet", "text": "Eerste vraag. Hoe heet het paard van Sinterklaas?"}, "s5-q1-goed": {"who": "piet", "text": "Goed zo. Ozosnel."}, "s5-q1-amerigo": {"who": "piet", "text": "Bijna. Amerigo was zijn oude paard. Nu is het Ozosnel."}, "s5-q1-fout": {"who": "piet", "text": "Haha, nee. Hij heet Ozosnel."}, "s5-q2": {"who": "piet", "text": "Tweede vraag. Wie van jullie snoept stiekem de meeste pepernoten?"}, "s5-q2-jac": {"who": "piet", "text": "Jac dus. Ik schrijf het op."}, "s5-q2-lianne": {"who": "piet", "text": "Lianne dus. Ik schrijf het op."}, "s5-q2-allebei": {"who": "piet", "text": "Allebei. Dat had ik al gedacht."}, "s5-q2-niks": {"who": "piet", "text": "Slim. Een echte hulppiet zegt niks."}, "s5-q3": {"who": "piet", "text": "Laatste vraag. Waar komt Sinterklaas vandaan?"}, "s5-q3-spanje": {"who": "piet", "text": "Precies. Uit Spanje, met de stoomboot."}, "s5-q3-turkije": {"who": "piet", "text": "Ook goed. Vroeger woonde hij in Turkije. Nu komt hij uit Spanje."}, "s5-q3-lapland": {"who": "piet", "text": "Nee joh, dat is die andere meneer met een baard."}, "s5-q3-denhaag": {"who": "piet", "text": "Nee, daar woont de koning. Sint komt uit Spanje."}, "s5-h": {"who": "piet", "text": "Weet je het niet? Gewoon gokken. Ik ben vanavond in een goede bui."}, "s5-o": {"who": "piet", "text": "Geslaagd. Allebei. Hier is mijn rijmpje. Drie vragen gesteld en jullie zijn erdoor, echte hulppieten, dat wist ik eigenlijk al hiervoor. Wie het meeste snoept, dat houd ik voor mij. Nou ja, Sint leest wel mee. Maar dat hoort erbij."}, "s6-01": {"who": "sint", "text": "Weet je wat alle Pieten elke avond doen, voor het slapengaan? De Pietendans. En vanavond doen jullie mee."}, "s6-02": {"who": "piet", "text": "Het is heel makkelijk. Handen op je hoofd, dat is je mijter, en wiebel heen en weer. Dan strooi je pepernoten, naar links en naar rechts. Dan draai je samen een rondje, arm in arm. En je eindigt met een zwaai naar Sint. Neurie er maar een liedje bij. Camera aan!"}, "s6-h": {"who": "piet", "text": "Vergeten? Het staat op het scherm. En lukt het niet, dan gewoon wiebelen. Dat telt ook."}, "s6-o": {"who": "sint", "text": "Prachtig. Zo sierlijk heb ik het nog nooit gezien. Wat een dans, wat een zwier, ik keek ernaar met plezier, zo mooi doen ze het in Spanje niet, dat kan alleen hier. Nu de beentjes los zijn, nu kan het wel: jas aan, sjaal om, en dan naar buiten, snel."}, "s7-01": {"who": "sint", "text": "Piet, weet jij nog waar we vanmiddag allemaal geweest zijn?"}, "s7-02": {"who": "piet", "text": "Eh. Op het dak. In de keuken. En bij Wim en Lisette. Daar heb ik gezongen, en toen had ik de zak nog. Denk ik."}, "s7-03": {"who": "sint", "text": "Weet je wat jou altijd helpt met onthouden? Zingen. Jac, Lianne, lopen jullie even naar Wim en Lisette? Zing daar samen een Sinterklaasliedje voor ze, en film het. Misschien weet Piet het daarna weer."}, "s7-04": {"who": "piet", "text": "Jas aan, telefoon mee. En zing hard, anders horen ze jullie niet door de deur."}, "s7-h": {"who": "piet", "text": "Tekst kwijt? Zie ginds komt de stoomboot kent iedereen. En Wim en Lisette mogen meezingen."}, "s7-o": {"who": "sint", "text": "Wat een concert. Dat hoorde ik helemaal tot hier. Bij Wim en Lisette zongen jullie voor de deur, dat bracht in de hele straat meteen wat kleur. En Piet, die luisterde en kreeg een idee. Loop maar naar huis, hij wacht daar op jullie twee."}, "s8-01": {"who": "piet", "text": "Zijn jullie terug? Mooi. Ik weet weer waar de zak is. Maar ik zeg het niet zomaar, dat is veel te makkelijk."}, "s8-02": {"who": "sint", "text": "Piet. Zeg het nou gewoon."}, "s8-03": {"who": "piet", "text": "Nee hoor, Sint. Eerst een raadsel."}, "s8-r": {"who": "piet", "text": "Luister goed. Hier poets je je tanden en was je je haar, de spiegel beslaat en de handdoek ligt klaar. Ik nam er vanmiddag een lekker warm bad, en toen vergat ik iets. Raad eens wat."}, "s8-h": {"who": "piet", "text": "Daar ga je naartoe als je vies bent."}, "s8-o": {"who": "piet", "text": "De badkamer! Ik was zo vies van al dat roet, dat ik even in bad ben gegaan. En toen heb ik de zak daar laten staan. Snel, ga kijken."}, "s9-01": {"who": "sint", "text": "Piet. Je hebt in bad gezeten? Met de zak met cadeaus ernaast?"}, "s9-02": {"who": "piet", "text": "Ik was zo vies, Sint. Kijk in het bad, achter het gordijn, overal."}, "s9-h": {"who": "piet", "text": "Kijk ook achter de deur. En onder de handdoeken."}, "s9-o": {"who": "sint", "text": "Daar is hij. Dan heb ik nog één gedicht voor jullie. Lieve Jac en Lianne, wat hebben jullie gezocht, van de trap tot de badkamer, overal waar het mocht. Jullie zongen bij Wim en Lisette, Ozosnel kreeg zijn eten, en wie het meeste snoept, dat zal Piet niet vergeten. Al die jaren speelden jullie hier zelf voor Sint, met een schoen bij de kachel voor ieder kind. Daarom draaiden jullie kinderen het om, voor één keer: wie altijd geeft, die krijgt nu ook eens wat weer. Dus maak die zak maar open, hij zit tot de rand toe vol, met liefde van jullie kinderen, en een flinke dosis lol. Een fijne pakjesavond, van mij en van Piet. En die zak? Die vergeet hij volgend jaar niet."}, "x-fout1": {"who": "piet", "text": "Nee, dat is hem niet. Nog een keer."}, "x-fout2": {"who": "piet", "text": "Hmm. Nee. Probeer het nog eens."}, "x-fout3": {"who": "piet", "text": "Sint schudt zijn hoofd. Nog een poging."}, "x-foto1": {"who": "piet", "text": "O, die is mooi. Laat maar aan Sint zien."}, "x-foto2": {"who": "piet", "text": "Haha, goed gelukt. Sint, kom eens kijken."}};
+const LINES = {"s1-01": {"who": "piet", "text": "Psst. Jac? Lianne? O, gelukkig, jullie zijn thuis. Ik heb een probleem. Een groot probleem. Ik ben mijn zak kwijt. Hij hing net nog bij de schoorsteen. Ik draaide me om, en weg was hij."}, "s1-02": {"who": "sint", "text": "Piet, jij bent altijd je zak kwijt. Maar goed. Ik weet wel wie ons kan helpen met het vinden van de zak. Jac en vooral Lianne, of niet Jac."}, "s1-03": {"who": "sint", "text": "Jac, Lianne, vanavond draaien we het om. Willen jullie mijn hulppieten zijn? Ik beloof dat ik niet te hard zal slaan met de roe. Tenzij jullie dat lekker vinden."}, "s1-04": {"who": "piet", "text": "Dan moet ik jullie eerst inschrijven. Maak samen een selfie. Met je meest ondeugende gezicht. Zo eentje die jullie maken als jullie in bed gaan rampetampen. Vergeet alleen de pietenmutsen niet!"}, "s1-h": {"who": "piet", "text": "Dichter tegen elkaar aan. Nog dichter. Ja, zo. Dat kunnen jullie dus nog."}, "s1-o": {"who": "sint", "text": "Zo, zo. Die gaat in mijn grote boek en bewaar ik voor later. Al jaren maken jullie grapjes, schunnig en vol plezier, maar vandaag pakken de kids jullie terug op jullie eigen manier. Vanavond, sletjes, draaien ze de rollen om: nu kunnen ze gaan lachen. Dat vinden jullie vast stom. Welkom, ondeugende hulppieten, jullie staan in mijn boek. En nu aan de slag, want de zak is nog zoek."}, "s2-01": {"who": "piet", "text": "Ik heb overal gezocht. Maar ik denk dat ik onderweg een briefje heb laten vallen. Ergens hier in huis. Ik weet alleen nog een raadseltje."}, "s2-r": {"who": "piet", "text": "Luister goed. Je beklimt mij elke avond, op weg naar je bed, ik kraak als je haast hebt, tijdens de voorpret. Vroeger kwamen jullie soms niet eens bovenaan... En spoot Jac halverwege, zijn zaad al uit zijn banaan."}, "s2-h": {"who": "piet", "text": "Je beklimt het elke avond. Nee Jac, niet dát. Ik bedoel iets in huis."}, "s2-o": {"who": "piet", "text": "De trap! Natuurlijk. Daar ben ik vanmiddag met mijn zak op en neer gerend. Toen moet het briefje eruit gevallen zijn. Snel, ga kijken. En wel terug naar beneden komen, hè."}, "s3-01": {"who": "piet", "text": "Hebben jullie het? Wat staat erop? Typ het maar in."}, "s3-h": {"who": "piet", "text": "Kijk op elke tree. Het briefje is rood."}, "s3-o": {"who": "piet", "text": "Mijter! Dat is hem. Ik heb er een rijmpje voor gemaakt. Een mijter, zo groot, zo stijf en zo rood, de Sint draagt hem met trots, want die van hem is best groot. Het briefje lag op de trap, en plakte zelfs een beetje. Als die trap levend was, schrok die erg van Lianne haar spleetje."}, "s4-01": {"who": "piet", "text": "Hoor je dat? Daar buiten hinnikt iemand. Dat is Ozosnel. Hij heeft honger. Maar wat eet dat beest nou ook alweer. Iets groots en lang en het liefst lekker vochtig. Lianne en Jac denken waarschijnlijk weer aan iets anders. Maak in ieder geval een fotootje buiten met dat beest en zijn product."}, "s4-02": {"who": "sint", "text": "Doe wel even een jas aan. Het is koud buiten, en in de kou krimpt alles. Vraag maar aan Jac."}, "s4-h": {"who": "piet", "text": "Kijk in de koelkast in de bijkeuken. Geen wortel? Een komkommer mag ook. Daar heeft Lianne vast geen bezwaar tegen."}, "s4-o": {"who": "sint", "text": "Kijk eens hoe blij hij is. Een mooie lange snikkel, daar zou Lianne ook wel van opknappen als ze die ooit kreeg. Ozosnel smikkelt zijn lekkernij tevreden op, zo lang en zo stevig, net als Jac zijn dop. Hij snuift en hij hinnikt en knikt naar het dak: daar ruikt hij iets bekends. De geur van Piets zak."}, "s5-01": {"who": "piet", "text": "Voor we verder gaan, wil ik wel even weten of jullie echte ondeugende hulppieten zijn. Drie vragen. Eerlijk antwoorden, Sint weet het toch al."}, "s5-q1": {"who": "piet", "text": "Eerste vraag. Hoe lang is de staf van Sinterklaas?"}, "s5-q1-goed": {"who": "piet", "text": "Goed zo. Dat was niet zo moeilijk, hè."}, "s5-q1-amerigo": {"who": "piet", "text": "Lief dat je hem verdedigt, Lianne. Maar nee."}, "s5-q1-fout": {"who": "piet", "text": "Haha, nee. De staf van Sint is bekend bij elke Spaanse puta. Vraag maar aan die hoeren in Spanje."}, "s5-q2": {"who": "piet", "text": "Tweede vraag. Wie van jullie wil altijd als eerste naar boven?"}, "s5-q2-jac": {"who": "piet", "text": "Jac dus. Ongeduldig ventje. Ik schrijf het op."}, "s5-q2-lianne": {"who": "piet", "text": "Lianne dus. Dat verbaast eigenlijk niemand. Ik schrijf het op."}, "s5-q2-niks": {"who": "piet", "text": "Daar zeggen jullie niks over. Dat zegt eigenlijk genoeg."}, "s5-q3": {"who": "piet", "text": "Laatste vraag. Waarom komt Sinterklaas altijd 's nachts?"}, "s5-q3-spanje": {"who": "piet", "text": "Dat denken jullie. Maar sommige mensen slapen 's nachts helemaal niet."}, "s5-q3-turkije": {"who": "piet", "text": "Precies. Die Sint ziet alles. Ook bij jullie in de slaapkamer."}, "s5-q3-lapland": {"who": "piet", "text": "Ook waar. Maar dan pakt hij wel een ander pietje."}, "s5-h": {"who": "piet", "text": "Weet je het niet? Gewoon gokken. Of kijk elkaar eens diep in de ogen."}, "s5-o": {"who": "piet", "text": "Geslaagd. Allebei. Hier is mijn rijmpje. Drie vragen gesteld, en wat blijkt er nu waar? Jullie zijn net zo ondeugend als ieder jaar. Wat jullie in bed doen, dat houd ik voor mij. Nou ja, Sint leest wel mee. En hij grinnikt erbij."}, "s6-01": {"who": "sint", "text": "Weet je wat alle Pieten elke avond doen, voor het slapengaan? De Pietendans. Maar dan de versie voor volwassenen."}, "s6-02": {"who": "piet", "text": "Het is heel makkelijk. Handen op de favoriete plek van je partner, dans met je heupen. Langzaam en zwoel. Dan eet je langzaam een pepernoot uit elkaars mondje. Dan draai je samen een rondje, lekker dicht tegen elkaar aan. En je eindigt met een kus voor de Sint. Neurie er maar een zwoel liedje bij. Camera aan!"}, "s6-h": {"who": "piet", "text": "Vergeten? Het staat op het scherm. En lukt het niet, dan is jullie favoriete sekspositie ook goed."}, "s6-o": {"who": "sint", "text": "Zo, zo. Ik moet even gaan zitten. Wat een klefjanussen, stop maar voor nu. We moeten op zoek naar de zak, godnondeju. Jullie zitten er goed in, dat zie ik zo wel: jas aan, en naar buiten, we gaan naar Ozosnel."}, "s7-01": {"who": "sint", "text": "Piet, weet jij nog waar we vanmiddag allemaal geweest zijn?"}, "s7-02": {"who": "piet", "text": "Eh. Op het dak. In de keuken. En bij Wim en Lisette. Daar heb ik gezongen, en toen had ik mijn zak nog. Denk ik."}, "s7-03": {"who": "sint", "text": "Weet je wat jou altijd helpt met onthouden? Zingen. Jac, Lianne, lopen jullie even naar Wim en Lisette? Zing daar samen een Sinterklaasliedje voor ze, en film het. Heerlijk avondje is gekomen, bijvoorbeeld. Toepasselijk, toch?"}, "s7-04": {"who": "piet", "text": "Jas aan, telefoon mee. En zing hard, anders horen ze jullie niet door de deur."}, "s7-h": {"who": "piet", "text": "Tekst kwijt? Heerlijk avondje is gekomen. Al is dat avondje voor jullie al gauw wat anders."}, "s7-o": {"who": "sint", "text": "Die stem van Lianne hoef ik voorlopig niet meer te horen. Bij Wim en Lisette, daar zongen jullie, o zo fijn, dat de buren dachten: dat moet een natuurramp zijn. En Piet, die luisterde en kreeg een idee. Loop maar naar huis, hij wacht op jullie twee."}, "s8-01": {"who": "piet", "text": "Zijn jullie terug? Mooi. Ik weet weer waar mijn zak is. Maar ik zeg het niet zomaar, dat is veel te makkelijk."}, "s8-02": {"who": "sint", "text": "Piet. Zeg het nou gewoon."}, "s8-03": {"who": "piet", "text": "Nee hoor, Sint. Eerst een raadsel."}, "s8-r": {"who": "piet", "text": "Luister goed. Hier sta je soms samen, nat en heel glad, de spiegel beslaat, en dat komt niet door het bad. Ik lag er vanmiddag te weken, zo lekker en lang, dat ik mijn zak vergat. Daar hangt hij nog. Wees niet bang."}, "s8-h": {"who": "piet", "text": "Daar ga je naartoe als je vies bent. En soms wordt daar ook vies gedaan."}, "s8-o": {"who": "piet", "text": "De badkamer! Ik was zo vies van al dat roet, dat ik even in bad ben gegaan. En toen heb ik mijn zak daar laten hangen. Snel, ga kijken. En niet samen onder de douche blijven staan."}, "s9-01": {"who": "sint", "text": "Piet. Je hebt in bad gezeten? En je zak daar laten hangen?"}, "s9-02": {"who": "piet", "text": "Ik was zo vies, Sint. Kijk in het bad. Hij is groot en hij is vol, je kunt hem niet missen."}, "s9-h": {"who": "piet", "text": "Kijk ook achter de deur. Zo'n zak verstopt zich graag."}, "s9-o": {"who": "sint", "text": "Daar is hij. Groot en vol, zoals beloofd. Dan heb ik nog één gedicht voor jullie. Lieve Jac en Lianne, wat hebben jullie gezocht, van de trap tot de badkamer, overal waar het mocht. Jullie zongen en dansten, zwoel en heel dichtbij, Ozosnel kreeg een flinke wortel, en wat was hij blij. Al jaren maken jullie grappen, schunnig en vol vuur, de hele familie bloost ervan, aan tafel, elk uur. Dus vonden jullie kinderen: nu is het onze beurt. En kijk eens aan, zelfs Jac en Lianne zijn een beetje gekleurd. Dus maak die zak maar open, hij zit tot de rand toe vol, met liefde van jullie kinderen, en een flinke dosis lol. Een fijne pakjesavond, van mij en van Piet. En wat er straks in bed gebeurt, dat beschrijf ik lekker niet."}, "x-fout1": {"who": "piet", "text": "Mis. Maar oefening baart kunst, zeggen ze."}, "x-fout2": {"who": "piet", "text": "Hmm. Nee. Doorzetten. Dat kunnen jullie toch?"}, "x-fout3": {"who": "piet", "text": "Sint schudt zijn hoofd. En zijn baard. Nog een poging."}, "x-foto1": {"who": "piet", "text": "Oei, die is pittig. Laat maar aan Sint zien."}, "x-foto2": {"who": "piet", "text": "Haha, wat een plaatje. Sint, pak je bril erbij."}};
 
 const STEPS = [
   {
-    title: 'Hulppieten-selfie', type: 'photo',
+    title: 'De ondeugende selfie', type: 'photo',
     intro: ['s1-01', 's1-02', 's1-03', 's1-04'],
-    action: { label: 'Maak samen een selfie, met je beste hulppietengezicht.', button: 'Maak de selfie' },
+    action: { label: 'Maak samen een selfie, met je meest ondeugende gezicht.', button: 'Maak de selfie' },
     hint: 's1-h',
-    outro: { id: 's1-o', say: 'Zo. Die gaat in mijn grote boek. Luister maar.', poem: [
-      'Al jaren speelden jullie hier stiekem voor Sint,',
-      'met pepernoten en pakjes voor ieder kind.',
-      'Maar vanavond draai ik de rollen eens om:',
-      'nu zijn jullie de zoekenden. Vraag niet waarom.',
-      'Welkom, hulppieten, jullie staan in mijn boek.',
+    outro: { id: 's1-o', say: 'Zo, zo. Die gaat in mijn grote boek en bewaar ik voor later.', poem: [
+      'Al jaren maken jullie grapjes, schunnig en vol plezier,',
+      'maar vandaag pakken de kids jullie terug op jullie eigen manier.',
+      'Vanavond, sletjes, draaien ze de rollen om:',
+      'nu kunnen ze gaan lachen. Dat vinden jullie vast stom.',
+      'Welkom, ondeugende hulppieten, jullie staan in mijn boek.',
       'En nu aan de slag, want de zak is nog zoek.'
     ] }
   },
   {
-    title: 'Raadsel in huis', type: 'riddle',
+    title: 'De trap', type: 'riddle',
     intro: ['s2-01'],
     action: { read: 's2-r', answers: ['trap', 'trappen', 'trede', 'treden'], riddle: [
-      'Ik heb heel veel treden en ik sta altijd stil,',
-      'toch breng ik je naar boven, als je dat wil.',
-      'Je loopt over mij heen, elke avond naar bed.',
-      'Daar heeft Piet zijn briefje per ongeluk neergezet.'
+      'Je beklimt mij elke avond, op weg naar je bed,',
+      'ik kraak als je haast hebt, tijdens de voorpret.',
+      'Vroeger kwamen jullie soms niet eens bovenaan...',
+      'En spoot Jac halverwege, zijn zaad al uit zijn banaan.'
     ] },
     hint: 's2-h',
     outro: { id: 's2-o', next: 'We hebben het briefje' }
@@ -393,86 +420,87 @@ const STEPS = [
     action: { prompt: 'Het geheime woord', answers: ['mijter'] },
     hint: 's3-h',
     outro: { id: 's3-o', say: 'Mijter! Dat is hem. Ik heb er een rijmpje voor gemaakt.', poem: [
-      'Op de trap, tussen de treden, lag het daar,',
-      'het briefje van Piet. Zo, dat is alvast klaar.',
-      'Mijter stond erop, net als de hoed van de Sint.',
-      'Wie zoekt, die vindt. Dat weet ieder kind.'
+      'Een mijter, zo groot, zo stijf en zo rood,',
+      'de Sint draagt hem met trots, want die van hem is best groot.',
+      'Het briefje lag op de trap, en plakte zelfs een beetje.',
+      'Als die trap levend was, schrok die erg van Lianne haar spleetje.'
     ] }
   },
   {
-    title: 'Wortel voor Ozosnel', type: 'photo',
+    title: 'Een flinke ... voor Ozosnel', type: 'photo',
     intro: ['s4-01', 's4-02'],
-    action: { label: 'Leg de wortel buiten bij de voordeur en maak een foto, met jullie erbij.', button: 'Maak de foto' },
+    action: { label: 'Maak een vunzige foto van de wortel buiten bij de voordeur, met jullie erbij.', button: 'Maak de foto' },
     hint: 's4-h',
-    outro: { id: 's4-o', say: 'Kijk eens hoe blij hij is.', poem: [
-      'Ozosnel smikkelt de wortel tevreden,',
-      'maar hij snuift ook nog iets. Daar is vast een reden.',
-      'Hij heeft iets geroken, zegt hij, heel zacht:',
-      'de geur van de zak. Die is dichterbij dan je dacht.'
+    outro: { id: 's4-o', say: 'Kijk eens hoe blij hij is. Een mooie lange snikkel, daar zou Lianne ook wel van opknappen als ze die ooit kreeg.', poem: [
+      'Ozosnel smikkelt zijn lekkernij tevreden op,',
+      'zo lang en zo stevig, net als Jac zijn dop.',
+      'Hij snuift en hij hinnikt en knikt naar het dak:',
+      'daar ruikt hij iets bekends. De geur van Piets zak.'
     ] }
   },
   {
-    title: 'Hulppieten-quiz', type: 'quiz',
+    title: 'De ondeugende quiz', type: 'quiz',
     intro: ['s5-01'],
     action: { questions: [
       { q: 's5-q1', options: [
-        ['Amerigo', 's5-q1-amerigo', false], ['Ozosnel', 's5-q1-goed', true],
-        ['Henk', 's5-q1-fout', false], ['Pepernoot', 's5-q1-fout', false]
+        ['Langer dan die van Jac', 's5-q1-goed', true], ['Precies even lang', 's5-q1-amerigo', false],
+        ['Korter dan die van Jac', 's5-q1-fout', false]
       ] },
       { q: 's5-q2', options: [
         ['Jac', 's5-q2-jac', null], ['Lianne', 's5-q2-lianne', null],
-        ['Allebei evenveel', 's5-q2-allebei', null], ['Daar zeggen wij niks over', 's5-q2-niks', null]
+        ['Daar zeggen wij niks over', 's5-q2-niks', null]
       ] },
       { q: 's5-q3', options: [
-        ['Spanje', 's5-q3-spanje', true], ['Turkije', 's5-q3-turkije', true],
-        ['Lapland', 's5-q3-lapland', false], ['Den Haag', 's5-q3-denhaag', false]
+        ['Omdat dan iedereen slaapt', 's5-q3-spanje', true],
+        ['Omdat hij dan door de ramen kan gluren', 's5-q3-turkije', true],
+        ['Omdat de Sint overdag zijn vrouw niet kan zien', 's5-q3-lapland', false]
       ] }
     ] },
     hint: 's5-h',
     outro: { id: 's5-o', say: 'Geslaagd. Allebei. Hier is mijn rijmpje.', poem: [
-      'Drie vragen gesteld en jullie zijn erdoor,',
-      'echte hulppieten, dat wist ik eigenlijk al hiervoor.',
-      'Wie het meeste snoept, dat houd ik voor mij.',
-      'Nou ja, Sint leest wel mee. Maar dat hoort erbij.'
+      'Drie vragen gesteld, en wat blijkt er nu waar?',
+      'Jullie zijn net zo ondeugend als ieder jaar.',
+      'Wat jullie in bed doen, dat houd ik voor mij.',
+      'Nou ja, Sint leest wel mee. En hij grinnikt erbij.'
     ] }
   },
   {
-    title: 'De Pietendans', type: 'video',
+    title: 'De Pietendans voor volwassenen', type: 'video',
     intro: ['s6-01', 's6-02'],
-    action: { label: 'Doe samen de Pietendans en film het:', list: [
-      'Handen op je hoofd als een mijter, en wiebel heen en weer',
-      'Strooi pepernoten naar links en naar rechts',
-      'Draai samen een rondje, arm in arm',
-      'Zwaai naar Sint'
+    action: { label: 'Doe samen de Pietendans voor volwassenen en film het:', list: [
+      'Handen op de favoriete plek van je partner en dansen met je heupen',
+      'Een pepernoot uit elkaars mondje eten',
+      'Draai samen een rondje, lekker dicht tegen elkaar aan',
+      'Eindig met een kus voor de Sint'
     ], button: 'Start het filmpje' },
     hint: 's6-h',
-    outro: { id: 's6-o', say: 'Prachtig. Zo sierlijk heb ik het nog nooit gezien.', poem: [
-      'Wat een dans, wat een zwier, ik keek ernaar met plezier,',
-      'zo mooi doen ze het in Spanje niet, dat kan alleen hier.',
-      'Nu de beentjes los zijn, nu kan het wel:',
-      'jas aan, sjaal om, en dan naar buiten, snel.'
+    outro: { id: 's6-o', say: 'Zo, zo. Ik moet even gaan zitten.', poem: [
+      'Wat een klefjanussen, stop maar voor nu.',
+      'We moeten op zoek naar de zak, godnondeju.',
+      'Jullie zitten er goed in, dat zie ik zo wel:',
+      'jas aan, en naar buiten, we gaan naar Ozosnel.'
     ] }
   },
   {
-    title: 'Zingen bij Wim en Lisette', type: 'video',
+    title: 'Zingen voor de zak', type: 'video',
     intro: ['s7-01', 's7-02', 's7-03', 's7-04'],
-    action: { label: 'Loop naar Wim en Lisette en zing daar samen een Sinterklaasliedje. Film het.', button: 'Start het filmpje' },
+    action: { label: 'Loop naar Wim en Lisette en zing daar samen Heerlijk avondje is gekomen. Film het.', button: 'Start het filmpje' },
     hint: 's7-h',
-    outro: { id: 's7-o', say: 'Wat een concert. Dat hoorde ik helemaal tot hier.', next: 'We zijn weer thuis', poem: [
-      'Bij Wim en Lisette zongen jullie voor de deur,',
-      'dat bracht in de hele straat meteen wat kleur.',
+    outro: { id: 's7-o', say: 'Die stem van Lianne hoef ik voorlopig niet meer te horen.', next: 'We zijn weer thuis', poem: [
+      'Bij Wim en Lisette, daar zongen jullie, o zo fijn,',
+      'dat de buren dachten: dat moet een natuurramp zijn.',
       'En Piet, die luisterde en kreeg een idee.',
-      'Loop maar naar huis, hij wacht daar op jullie twee.'
+      'Loop maar naar huis, hij wacht op jullie twee.'
     ] }
   },
   {
-    title: 'Waar ligt de zak?', type: 'riddle',
+    title: 'Waar hangt de zak?', type: 'riddle',
     intro: ['s8-01', 's8-02', 's8-03'],
     action: { read: 's8-r', answers: ['badkamer', 'bad', 'douche', 'badkuip'], riddle: [
-      'Hier poets je je tanden en was je je haar,',
-      'de spiegel beslaat en de handdoek ligt klaar.',
-      'Ik nam er vanmiddag een lekker warm bad,',
-      'en toen vergat ik iets. Raad eens wat.'
+      'Hier sta je soms samen, nat en heel glad,',
+      'de spiegel beslaat, en dat komt niet door het bad.',
+      'Ik lag er vanmiddag te weken, zo lekker en lang,',
+      'dat ik mijn zak vergat. Daar hangt hij nog. Wees niet bang.'
     ] },
     hint: 's8-h',
     outro: { id: 's8-o', next: 'We gaan zoeken' }
@@ -482,21 +510,21 @@ const STEPS = [
     intro: ['s9-01', 's9-02'],
     action: { label: 'Gevonden? Maak een laatste foto met de zak.', button: 'Foto met de zak', skip: 'Geen foto, we willen de cadeaus' },
     hint: 's9-h',
-    outro: { id: 's9-o', final: true, say: 'Daar is hij. Dan heb ik nog één gedicht voor jullie.', poem: [
+    outro: { id: 's9-o', final: true, say: 'Daar is hij. Groot en vol, zoals beloofd. Dan heb ik nog één gedicht voor jullie.', poem: [
       'Lieve Jac en Lianne, wat hebben jullie gezocht,',
       'van de trap tot de badkamer, overal waar het mocht.',
-      'Jullie zongen bij Wim en Lisette, Ozosnel kreeg zijn eten,',
-      'en wie het meeste snoept, dat zal Piet niet vergeten.',
+      'Jullie zongen en dansten, zwoel en heel dichtbij,',
+      'Ozosnel kreeg een flinke wortel, en wat was hij blij.',
       '',
-      'Al die jaren speelden jullie hier zelf voor Sint,',
-      'met een schoen bij de kachel voor ieder kind.',
-      'Daarom draaiden jullie kinderen het om, voor één keer:',
-      'wie altijd geeft, die krijgt nu ook eens wat weer.',
+      'Al jaren maken jullie grappen, schunnig en vol vuur,',
+      'de hele familie bloost ervan, aan tafel, elk uur.',
+      'Dus vonden jullie kinderen: nu is het onze beurt.',
+      'En kijk eens aan, zelfs Jac en Lianne zijn een beetje gekleurd.',
       '',
       'Dus maak die zak maar open, hij zit tot de rand toe vol,',
       'met liefde van jullie kinderen, en een flinke dosis lol.',
       'Een fijne pakjesavond, van mij en van Piet.',
-      'En die zak? Die vergeet hij volgend jaar niet.'
+      'En wat er straks in bed gebeurt, dat beschrijf ik lekker niet.'
     ] }
   }
 ];
@@ -841,7 +869,7 @@ function renderStart() {
   chars.piet.classList.add('active'); chars.sint.classList.remove('active');
   $('#bubble').className = 'bubble from-piet';
   $('#bname').textContent = 'Piet';
-  $('#btext').textContent = 'Psst... is daar iemand? Ik heb hulp nodig!';
+  $('#btext').textContent = 'Psst... is daar iemand? Ik ben mijn zak kwijt!';
   const begin = () => {
     chars.piet.classList.remove('enter'); void chars.piet.offsetWidth; chars.piet.classList.add('enter');
     preloadAudio();
@@ -849,7 +877,7 @@ function renderStart() {
   };
   const nodes = [
     h('div', { class: 'head' }, h('span', { class: 'eyebrow', text: 'Sinterklaasavond' }), h('h1', { text: 'De Verloren Zak van Piet' })),
-    h('p', { text: 'Een speurtocht voor Jac en Lianne. Vanavond zijn jullie de hulppieten!' }),
+    h('p', { text: 'Een ondeugende speurtocht voor Jac en Lianne. Vanavond zijn jullie de hulppieten, en Sint heeft alles gezien.' }),
     h('p', { class: 'muted', text: 'Zet het geluid van de telefoon hard: Sint en Piet praten tegen jullie. Duurt ongeveer drie kwartier, binnen en buiten. Houd een jas in de buurt.' })
   ];
   if (resume) {
